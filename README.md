@@ -16,5 +16,6 @@ npm run setup -- --as daniel
 אחר כך פותחים Claude Code בתיקייה וכותבים "מה אני עושה היום?".
 
 - [איך עובדים](docs/WORKFLOW.md)
+- [תקנים מחייבים](docs/standards/)
 - [כיוון עיצובי](docs/DESIGN.md)
 - [מעבר מהמערכת הקיימת](docs/MIGRATION-GATE.md)
