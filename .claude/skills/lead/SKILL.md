@@ -9,4 +9,5 @@ description: תכנון וחלוקת משימות לראש הצוות. להשת�
 5. מי שמסומן `onboarding` ב-team.json לא מקבל משימות ולא סקירות.
 6. דאג שלכל מפתח תהיה משימה שאפשר להתחיל ואחת אחריה. `owner: null` = כל מפתח פנוי יכול לקחת.
 7. הצג לשלום את ההצעה וחכה לאישור. `draft` = הצעה, `ready` = שלום אישר.
-8. אחרי האישור: `git fetch origin board && git worktree add ../planner-board origin/board`. ערוך שם רק את `tasks/`, בצע commit ו-`git push origin HEAD:board`, ואז הרץ `npm run check`. לעולם לא force. אם הדחיפה נדחתה, משוך ובדוק חפיפות מחדש.
+8. לפני כל שינוי ברשימת המשימות הצג: "השינוי צריך להיות מתואם מול שלום, חיים או יצחק. תואם?" והמשך רק אחרי שהמפתח מאשר. מי שהוא אחד מהשלושה לא צריך לתאם.
+9. אחרי האישור: `git fetch origin board && git worktree add ../planner-board origin/board`. ערוך שם רק את `tasks/`, בצע commit ו-`git push origin HEAD:board`, ואז הרץ `npm run check`. לעולם לא force. אם הדחיפה נדחתה, משוך ובדוק חפיפות מחדש.

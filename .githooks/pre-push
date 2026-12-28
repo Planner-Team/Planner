@@ -17,5 +17,10 @@ while read -r _ local remote remote_sha; do
   if [ -n "$files" ] && printf '%s\n' "$files" | grep -qv '^tasks/T-[0-9]*\.json$'; then
     echo "ל-board דוחפים רק קובצי משימות" >&2; exit 1
   fi
+  # The board commands change one status by the rules. Any other change to the list needs a word with the leads.
+  if [ -n "$files" ] && [ -z "$PLANNER_BOARD_COMMAND" ]; then
+    echo "⚠ שינוי ברשימת המשימות צריך להיות מתואם מול שלום, חיים או יצחק." >&2
+    echo "הדחיפה ממשיכה. אם זה עוד לא תואם, כדאי לדבר איתם עכשיו." >&2
+  fi
 done
 exit 0
