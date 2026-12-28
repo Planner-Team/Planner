@@ -7,13 +7,17 @@ export const BOARD = "board";
 const REMOTE_BOARD = `refs/remotes/origin/${BOARD}`;
 
 /** Run git and return its output. */
-export const git = (args, cwd) =>
-  execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+export const git = (args, cwd, env = process.env) =>
+  execFileSync("git", args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 /** Read a git setting, or undefined when it is not set. */
 export function gitConfig(key) {
   try { return git(["config", key]).trim(); } catch { return undefined; }
 }
+
+/** Hooks folder of the main checkout, as a full path, so it also works from the board folder and other worktrees. */
+export const hooksDir = () =>
+  path.join(path.dirname(git(["rev-parse", "--path-format=absolute", "--git-common-dir"]).trim()), ".githooks");
 
 /** Files this branch changed since it left `base`. */
 export const changedFiles = (base) =>
@@ -36,7 +40,7 @@ export function pushBoard(dir, file, message) {
   git(["add", file], dir);
   git(["commit", "-q", "-m", message], dir);
   try {
-    git(["push", "-q", "origin", `HEAD:refs/heads/${BOARD}`], dir);
+    git(["push", "-q", "origin", `HEAD:refs/heads/${BOARD}`], dir, { ...process.env, PLANNER_BOARD_COMMAND: "1" });
     return true;
   } catch (e) {
     if (/fetch first|non-fast-forward|cannot lock ref|failed to update ref/.test(e.stderr)) return false;
