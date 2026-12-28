@@ -48,6 +48,9 @@ Act as a Senior Software Architect. Strictly enforce a modular, component-based 
 3. שינויים ממוקדים, רק בתיקיות של המשימה.
 4. בדיקות, כולל השלכות אבטחה ונגישות.
 5. סיכום: קבצים, מה השתנה, בדיקות ומצב Git. **אחר כך מחכים.** commit, push ו-PR רק כשהמפתח מבקש.
+6. נפתח PR: בתשובה למפתח מופיעים תמיד שני דברים, מוכנים להעתקה:
+   - **טקסט ל-PR:** הכותרת והתיאור המלא, לפי `.github/pull_request_template.md`.
+   - **קישור ל-PR:** הכתובת המלאה.
 
 ## גבולות
 - ענף מ-`dev`, לדוגמה `feature/t-012-shift-list`. PR ל-`dev`.
