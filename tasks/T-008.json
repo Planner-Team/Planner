@@ -3,7 +3,7 @@
   "title": "העברת הקוד הקיים, אם יאושר",
   "owner": "chaim",
   "reviewer": "shalom",
-  "status": "active",
+  "status": "done",
   "dependsOn": [],
   "paths": [
     "legacy/**"
