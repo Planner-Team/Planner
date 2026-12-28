@@ -3,7 +3,7 @@
 כל מפתח מקבל אותם סקילים. Claude בוחר לבד את המתאים לפי סוג המשימה, לפי הטבלה ב-[CLAUDE.md](../CLAUDE.md).
 
 ## התקנה
-- **מפתח חדש:** `npm run setup` מתקין גם את הסקילים.
+- **מפתח חדש:** `npm run setup` מתקין גם את הסקילים, לפי [המדריך להרצה ראשונית](SETUP.md).
 - **מי שכבר הריץ setup:** `git pull`, ואז `npm run skills` פעם אחת.
 - **אחר כך:** פותחים סשן חדש. ב-`/plugin` רואים מה מותקן.
 - **סשן בענן (claude.ai/code):** ההתקנה מהמחשב לא חלה שם. מוסיפים את התוספים פעם אחת ב-[claude.ai/customize/plugins](https://claude.ai/customize/plugins).
