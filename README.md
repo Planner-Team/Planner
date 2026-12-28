@@ -13,6 +13,8 @@ npm run setup -- --as daniel
 
 השמות: `shalom`, `chaim`, `daniel`, `uri`, `yitzhak`, `david`.
 
+הפקודה מתקינה גם את [הסקילים של הצוות](docs/SKILLS.md).
+
 אחר כך פותחים Claude Code בתיקייה וכותבים "מה אני עושה היום?".
 
 - [איך עובדים](docs/WORKFLOW.md)
