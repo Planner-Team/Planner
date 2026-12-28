@@ -15,6 +15,29 @@
 | API, נתונים, הרשאות, תצורה | `docs/standards/security.md` |
 | כל מסך | `docs/DESIGN.md`, `docs/standards/design.md`, `docs/standards/accessibility.md` |
 
+## סקילים לפי סוג המשימה
+לפני שמתחילים, זהה את סוג המשימה והפעל לבד את הסקיל המתאים. המפתח לא צריך לבקש. משימה שמשלבת סוגים: סקיל לכל שלב. אין סקיל מתאים: עובדים בלי.
+
+| סוג המשימה | סקילים |
+|---|---|
+| תכנון, אפיון ועדיפויות | `product-management:write-spec`, `product-management:sprint-planning`, `product-management:roadmap-update`, `product-management:product-brainstorming` |
+| ארכיטקטורה ו-API | `engineering:system-design`, `engineering:architecture` |
+| עיצוב מסך | `design:design-critique`, `design:design-system`, `design:ux-copy`. קובץ Figma: סקילי `figma` |
+| מחקר משתמשים | `design:user-research`, `design:research-synthesis` |
+| מימוש מסך | `modern-web-guidance`, ובסיום `design:accessibility-review` |
+| קוד עם ספרייה חיצונית | `context7` |
+| באג או תקלה | `engineering:debug` |
+| בדיקות | `engineering:testing-strategy` |
+| סקירת קוד, לפני "סיימתי" | `engineering:code-review`, ולאבטחה `/security-review`. `security-guidance` רץ לבד |
+| חוב טכני | `engineering:tech-debt` |
+| תיעוד | `engineering:documentation` |
+| שחרור גרסה | `engineering:deploy-checklist` |
+| נתונים ודשבורדים | `data:write-query`, `data:analyze`, `data:build-dashboard` |
+| קובצי Word, Excel, PowerPoint, PDF | `document-skills` |
+
+- התקנים, הגבולות והלוח שבריפו קובעים. סקיל לא מאשר commit, push, מיזוג או מימוש עיצוב, ומשימות נשמרות רק בלוח.
+- סקיל מהטבלה לא מותקן: הצע למפתח להריץ `npm run skills`, והמשך בינתיים בלעדיו. פרטים: `docs/SKILLS.md`.
+
 ## קוד
 Act as a Senior Software Architect. Strictly enforce a modular, component-based architecture. Do NOT output monolithic files. Break logic into small, reusable functions and distinct files (Single Responsibility Principle). Separate UI components, business logic, and API calls. Include concise comments explaining each function. Always present a clear folder structure before generating code.
 
