@@ -1,11 +1,11 @@
 {
   "maxActivePerPerson": 1,
   "members": {
-    "shalom": { "name": "שלום", "role": "ראש צוות ומפתח", "lead": true },
-    "chaim": { "name": "חיים", "role": "מוביל מקצועי ומפתח" },
-    "daniel": { "name": "דניאל", "role": "מפתח" },
-    "uri": { "name": "אורי", "role": "מפתח מתגבר" },
-    "yitzhak": { "name": "יצחק", "role": "מוביל מוצר", "docsOnly": true },
-    "david": { "name": "דוד", "role": "בחפיפה", "onboarding": true }
+    "shalom": {"name": "שלום", "role": "ראש צוות ומפתח", "lead": true, "canMerge": true},
+    "chaim": {"name": "חיים", "role": "מוביל מקצועי ומפתח", "canMerge": true},
+    "daniel": {"name": "דניאל", "role": "מפתח"},
+    "uri": {"name": "אורי", "role": "מפתח מתגבר"},
+    "yitzhak": {"name": "יצחק", "role": "מוביל מוצר", "docsOnly": true},
+    "david": {"name": "דוד", "role": "בחפיפה", "onboarding": true}
   }
 }

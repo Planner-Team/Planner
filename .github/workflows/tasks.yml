@@ -2,32 +2,27 @@ name: tasks
 on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
-  push:
-    branches: [main]
 permissions:
   contents: read
 jobs:
   check:
-    if: github.event_name == 'push' || github.event.action != 'closed'
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test
-      - if: github.event_name == 'push'
-        run: npm run check
-      - if: github.event_name == 'pull_request'
-        env:
+      - env:
           BRANCH: ${{ github.head_ref }}
-          BASE: origin/${{ github.base_ref }}
-        run: node scripts/tasks.mjs check --branch "$BRANCH" --base "$BASE"
+          TARGET: ${{ github.base_ref }}
+        run: npm run check -- --branch "$BRANCH" --target "$TARGET"
   done:
-    if: github.event.action == 'closed' && github.event.pull_request.merged && startsWith(github.head_ref, 'T-')
+    if: github.event.action == 'closed' && github.event.pull_request.merged && contains(github.head_ref, '/t-')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -35,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: main
+          ref: ${{ github.base_ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -44,4 +39,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          node scripts/tasks.mjs done --task "${BRANCH%%/*}"
+          node scripts/board/cli.mjs done --branch "$BRANCH"
