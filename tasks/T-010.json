@@ -9,7 +9,7 @@
     "T-007"
   ],
   "paths": [
-    "packages/ui/**"
+    "legacy/planner-fe/src/components/common/**"
   ],
   "acceptance": [
     "Design Tokens לצבעים, ריווח, טיפוגרפיה, צללים וגבולות",

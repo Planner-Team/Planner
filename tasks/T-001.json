@@ -6,7 +6,8 @@
   "status": "ready",
   "dependsOn": [],
   "paths": [
-    "docs/migration/**"
+    "docs/migration/**",
+    "docs/MIGRATION-GATE.md"
   ],
   "acceptance": [
     "הסעיפים ב-docs/MIGRATION-GATE.md סגורים",

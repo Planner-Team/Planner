@@ -8,7 +8,9 @@
     "T-004"
   ],
   "paths": [
-    "tests/**"
+    "tests/**",
+    "package.json",
+    ".github/workflows/tasks.yml"
   ],
   "acceptance": [
     "פקודה אחת מריצה את כל הבדיקות",

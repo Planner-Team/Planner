@@ -6,7 +6,8 @@
   "status": "ready",
   "dependsOn": [],
   "paths": [
-    "docs/architecture/**"
+    "docs/architecture/**",
+    ".env.example"
   ],
   "acceptance": [
     "התוכנית עובדת גם אם אי אפשר להעביר את הקוד הקיים",
