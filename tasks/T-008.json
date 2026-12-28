@@ -3,11 +3,8 @@
   "title": "העברת הקוד הקיים, אם יאושר",
   "owner": "chaim",
   "reviewer": "shalom",
-  "status": "draft",
-  "dependsOn": [
-    "T-001",
-    "T-004"
-  ],
+  "status": "active",
+  "dependsOn": [],
   "paths": [
     "legacy/**"
   ],
