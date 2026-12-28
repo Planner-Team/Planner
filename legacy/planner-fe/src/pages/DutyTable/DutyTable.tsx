@@ -33,10 +33,10 @@ const typeColors: Record<string, string> = {
   'סוג 1': '#bfbfbf',
   'סוג 2': '#ccccff',
   'סוג 3': '#99ccff',
-  סוג 4: '#ccff99',
-  סוג 5: '#ff9999',
-  סוג 6: '#f8cbad',
-  סוג 7: '#ddebf7',
+  'סוג 4': '#ccff99',
+  'סוג 5': '#ff9999',
+  'סוג 6': '#f8cbad',
+  'סוג 7': '#ddebf7',
 };
 const DutyTable = observer(() => {
   const appState = useAppState();
