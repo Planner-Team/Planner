@@ -3,7 +3,7 @@
   "title": "החזרת סיומות הקבצים המקוריות בקוד הקיים",
   "owner": "shalom",
   "reviewer": "chaim",
-  "status": "active",
+  "status": "review",
   "dependsOn": [],
   "paths": [
     "legacy/**"
