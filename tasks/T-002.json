@@ -1,0 +1,14 @@
+{
+  "id": "T-002",
+  "title": "מדריך כניסה למפתח חדש",
+  "owner": "daniel",
+  "reviewer": "shalom",
+  "status": "ready",
+  "dependsOn": [],
+  "paths": [
+    "docs/onboarding/**"
+  ],
+  "acceptance": [
+    "מפתח חדש מגיע מאפס ל-PR ראשון לפי המדריך בלבד"
+  ]
+}

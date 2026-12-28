@@ -1,0 +1,18 @@
+{
+  "id": "T-007",
+  "title": "מערכת עיצוב: צבעים, טיפוגרפיה ורכיבי בסיס ב-RTL",
+  "owner": "shalom",
+  "reviewer": "chaim",
+  "status": "ready",
+  "dependsOn": [
+    "T-003",
+    "T-004"
+  ],
+  "paths": [
+    "packages/ui/**"
+  ],
+  "acceptance": [
+    "עומד ב-docs/DESIGN.md",
+    "מצב בהיר וכהה, מקלדת וקורא מסך נבדקו"
+  ]
+}

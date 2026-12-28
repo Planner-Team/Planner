@@ -1,0 +1,17 @@
+{
+  "id": "T-005",
+  "title": "תשתית בדיקות וסביבת פיתוח",
+  "owner": "uri",
+  "reviewer": "chaim",
+  "status": "ready",
+  "dependsOn": [
+    "T-004"
+  ],
+  "paths": [
+    "tests/**"
+  ],
+  "acceptance": [
+    "פקודה אחת מריצה את כל הבדיקות",
+    "הבדיקות רצות על כל PR"
+  ]
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Only task status updates may go straight to main. Everything else goes through a PR.
+while read -r _ local remote remote_sha; do
+  [ "$remote" = "refs/heads/main" ] || continue
+  case "$local$remote_sha" in *0000000000000000000000000000000000000000*)
+    echo "אי אפשר ליצור או למחוק את main מכאן" >&2; exit 1;; esac
+  git cat-file -e "$remote_sha" 2>/dev/null || { echo "main התעדכן בינתיים (fetch first)" >&2; exit 1; }
+  files=$(git diff --name-only "$remote_sha" "$local") || exit 1
+  if printf '%s\n' "$files" | grep -qv '^tasks/T-[0-9]*\.json$'; then
+    echo "דחיפה ישירה ל-main חסומה. פתח ענף ו-PR." >&2; exit 1
+  fi
+done
+exit 0

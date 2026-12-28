@@ -1,0 +1,16 @@
+{
+  "name": "planner",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "node scripts/tasks.mjs setup",
+    "today": "node scripts/tasks.mjs today",
+    "board": "node scripts/tasks.mjs board",
+    "take": "node scripts/tasks.mjs take",
+    "submit": "node scripts/tasks.mjs submit",
+    "release": "node scripts/tasks.mjs release",
+    "check": "node scripts/tasks.mjs check",
+    "test": "node --test scripts/rules.test.mjs"
+  }
+}
