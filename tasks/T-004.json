@@ -3,7 +3,7 @@
   "title": "החלטת ארכיטקטורה: סטאק, הרשאות, בסיס נתונים ואירוח",
   "owner": "chaim",
   "reviewer": "shalom",
-  "status": "ready",
+  "status": "active",
   "dependsOn": [],
   "paths": [
     "docs/architecture/**",
