@@ -1,0 +1,19 @@
+{
+  "id": "T-010",
+  "title": "מערכת עיצוב לפי הקונספט שנבחר",
+  "owner": null,
+  "reviewer": "chaim",
+  "status": "ready",
+  "dependsOn": [
+    "T-004",
+    "T-007"
+  ],
+  "paths": [
+    "packages/ui/**"
+  ],
+  "acceptance": [
+    "Design Tokens לצבעים, ריווח, טיפוגרפיה, צללים וגבולות",
+    "עומד ב-docs/standards/design.md וב-docs/standards/accessibility.md",
+    "RTL ו-LTR, מצב בהיר וכהה"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "T-001",
+  "title": "בירור מול האוניברסיטה: מה מותר להעביר מהמערכת הקיימת",
+  "owner": "shalom",
+  "reviewer": "chaim",
+  "status": "ready",
+  "dependsOn": [],
+  "paths": [
+    "docs/migration/**"
+  ],
+  "acceptance": [
+    "הסעיפים ב-docs/MIGRATION-GATE.md סגורים",
+    "ברור אם מותר להעביר קוד, מסמכים ומבנה נתונים"
+  ]
+}

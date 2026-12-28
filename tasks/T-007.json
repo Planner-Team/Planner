@@ -1,0 +1,19 @@
+{
+  "id": "T-007",
+  "title": "חמישה קונספטים עיצוביים לבחירה",
+  "owner": "shalom",
+  "reviewer": "chaim",
+  "status": "ready",
+  "dependsOn": [
+    "T-003"
+  ],
+  "paths": [
+    "docs/design/**",
+    "docs/DESIGN.md"
+  ],
+  "acceptance": [
+    "חמישה קונספטים שונים באמת, עם Mockup לכל אחד",
+    "טבלת השוואה, ציון 1–10 והמלצה מנומקת",
+    "שלום בחר, והבחירה נרשמה ב-docs/DESIGN.md"
+  ]
+}

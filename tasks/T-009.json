@@ -1,0 +1,17 @@
+{
+  "id": "T-009",
+  "title": "סריקת סודות ותלויות ב-CI",
+  "owner": "uri",
+  "reviewer": "chaim",
+  "status": "ready",
+  "dependsOn": [],
+  "paths": [
+    ".github/workflows/security.yml",
+    "docs/security/**"
+  ],
+  "acceptance": [
+    "PR עם מפתח דמה נכשל, והמפתח לא מודפס בלוג",
+    "נסרקת גם היסטוריית Git",
+    "יש הוראות ביטול והחלפה למפתח שנחשף"
+  ]
+}
