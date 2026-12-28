@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
@@ -16,6 +16,13 @@ const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.st
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, env, encoding: "utf8", stdio: "pipe" });
 const push = (extra = {}, ...flags) =>
   spawnSync("git", ["push", ...flags, "origin", "HEAD:board"], { cwd: board, env: { ...env, ...extra }, encoding: "utf8" });
+
+/** Copy a file or a folder. Node's recursive cpSync crashed on a Windows computer with Hebrew letters in the path. */
+function copy(from, to) {
+  if (!statSync(from).isDirectory()) return copyFileSync(from, to);
+  mkdirSync(to, { recursive: true });
+  for (const name of readdirSync(from)) copy(path.join(from, name), path.join(to, name));
+}
 
 /** Write one file in the board folder and commit it. */
 function commit(file, text) {
@@ -33,7 +40,7 @@ function createRepositories() {
     git(main, "config", key, value);
   git(main, "remote", "add", "origin", origin);
   for (const item of [".githooks", "scripts", "team.json", "package.json"])
-    cpSync(path.join(SOURCE, item), path.join(main, item), { recursive: true });
+    copy(path.join(SOURCE, item), path.join(main, item));
   execFileSync(process.execPath, ["scripts/board/cli.mjs", "setup", "--as", "daniel"], { cwd: main, env });
   git(main, "worktree", "add", "-q", "--orphan", "-b", "board", board);
   commit(TASK, "{}");
@@ -63,4 +70,12 @@ test("history rewrites and other files are stopped from the board folder", () =>
   const { status, stderr } = push();
   assert.equal(status, 1);
   assert.match(stderr, /רק קובצי משימות/);
+});
+test("the hook keeps LF line endings, also where git converts to CRLF", () => {
+  git(main, "config", "core.autocrlf", "true");
+  git(main, "add", ".githooks");
+  git(main, "commit", "-qm", "hooks");
+  rmSync(path.join(main, ".githooks/pre-push"));
+  git(main, "checkout", "--", ".githooks/pre-push");
+  assert.doesNotMatch(readFileSync(path.join(main, ".githooks/pre-push"), "utf8"), /\r/);
 });

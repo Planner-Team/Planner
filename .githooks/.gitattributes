@@ -1,0 +1,2 @@
+# With CRLF, git cannot run the hook, and Git for Windows converts to CRLF by default.
+pre-push text eol=lf
