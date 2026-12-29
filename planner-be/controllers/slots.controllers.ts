@@ -341,7 +341,7 @@ export const getSlots = async (
           .populate("users")
           .populate("departmentResponsible")
           .populate({ path: "shift", populate: { path: "team" } })
-      ).map((i) => i.toJSON());
+      ).map((i) => i.toJSON()) as unknown as SlotPopulated[];
 
       if (includeShiftTypes && includeShiftTypes.length > 0) {
         allSlots = allSlots.filter((slot) => {

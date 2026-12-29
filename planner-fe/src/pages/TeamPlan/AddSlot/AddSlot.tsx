@@ -12,9 +12,9 @@ import formatDate from '../../../utils/formatDate';
 import { PopulateUser, Shift } from '../../../utils/types';
 import getUserDataForTeam from '../../../utils/archiveState';
 import styles from './AddSlot.module.css';
-import { ReactComponent as CalendarIcon } from '../../../media/addSlotModal/calendar.svg';
-import { ReactComponent as DescriptionIcon } from '../../../media/addSlotModal/description.svg';
-import { ReactComponent as ClockIcon } from '../../../media/addSlotModal/clock.svg';
+import CalendarIcon from '../../../media/addSlotModal/calendar.svg';
+import DescriptionIcon from '../../../media/addSlotModal/description.svg';
+import ClockIcon from '../../../media/addSlotModal/clock.svg';
 
 export type UpdateData = {
   title: string;
@@ -317,7 +317,7 @@ const AddEventModal: React.FC<Props> = observer(
 
             <Form.Item>
               <div className={styles['form-line']}>
-                <CalendarIcon />
+                <img src={CalendarIcon} alt="" />
                 <Radio.Group
                   value={startDate.toString()}
                   buttonStyle="solid"
@@ -349,7 +349,7 @@ const AddEventModal: React.FC<Props> = observer(
 
             <Form.Item>
               <div className={styles['form-line']}>
-                <DescriptionIcon />
+                <img src={DescriptionIcon} alt="" />
                 {descriptionFocus ? (
                   <Textarea value={description} onChange={setDescription} />
                 ) : (
@@ -372,7 +372,7 @@ const AddEventModal: React.FC<Props> = observer(
                   gap: '0.4vw',
                 }}
               >
-                <ClockIcon />
+                <img src={ClockIcon} alt="" />
                 <label>{formatDate(startDate)}</label>
                 <TimePicker value={startTime} onChange={setStartTime} />
                 -

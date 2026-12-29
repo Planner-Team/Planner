@@ -15,10 +15,10 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import style from './UserTable.module.css';
 import { SearchOutlined, EditOutlined } from '@ant-design/icons';
-import { ReactComponent as Archive } from '../../../media/Definitions/archive-outline.svg';
-import { ReactComponent as ToonCallIcon } from '../../../media/accessibility.svg';
-import { ReactComponent as OutOfonCallIcom } from '../../../media/id-card-outline.svg';
-import { ReactComponent as Trash } from '../../../media/Definitions/cil-trash.svg';
+import Archive from '../../../media/Definitions/archive-outline.svg';
+import ToonCallIcon from '../../../media/accessibility.svg';
+import OutOfonCallIcom from '../../../media/id-card-outline.svg';
+import Trash from '../../../media/Definitions/cil-trash.svg';
 import { User } from '../../../utils/types';
 import getUserDataForTeam from '../../../utils/archiveState';
 import { observer } from 'mobx-react';
@@ -875,7 +875,7 @@ const UserTable = observer((props: Props) => {
                         )
                       }
                     >
-                      <Archive />
+                      <img src={Archive} alt="" />
                     </Button>
                   </Tooltip>
                   {!props.isManager && (
@@ -891,9 +891,9 @@ const UserTable = observer((props: Props) => {
                         onClick={() => handleonCallInAndOut(record._id)}
                       >
                         {record.isonCall ? (
-                          <OutOfonCallIcom />
+                          <img src={OutOfonCallIcom} alt="" />
                         ) : (
-                          <ToonCallIcon />
+                          <img src={ToonCallIcon} alt="" />
                         )}
                       </Button>
                     </Tooltip>
@@ -908,7 +908,7 @@ const UserTable = observer((props: Props) => {
                           setVisibleModalOfDelete(true);
                         }}
                       >
-                        <Trash />
+                        <img src={Trash} alt="" />
                       </Button>
                     </Tooltip>
                   )}

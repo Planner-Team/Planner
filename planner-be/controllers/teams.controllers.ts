@@ -92,7 +92,6 @@ export const updateTeam = async (
     try {
       return {
         team: await TeamModel.updateOne({ _id: teamId }, teamDto, {
-          new: true,
           runValidators: true,
         }),
         code: 200,

@@ -1,6 +1,6 @@
 import { Form, DatePicker, ConfigProvider, TimePicker, Select } from 'antd';
 import Textarea from '../../../pages/TeamPlan/AddSlot/Textarea/Textarea';
-import { ReactComponent as CustomCalendarIcon } from '../../../media/addSlotModal/calendar.svg';
+import CustomCalendarIcon from '../../../media/addSlotModal/calendar.svg';
 import styles from "../VacationModal/vacationModal.module.css"
 import heIL from "antd/locale/he_IL"
 import dayjs, { Dayjs } from 'dayjs';
@@ -92,7 +92,7 @@ interface NewRequestFormProps {
 
       <Form.Item style={{ marginTop: '20px', width: '100%' }}>
         <div className={styles['form-field']}>
-          <CustomCalendarIcon style={{ width: '20px', height: '20px', marginLeft: '8px', flexShrink: 0, color: 'var(--selected)' }} />
+          <img src={CustomCalendarIcon} alt="" style={{ width: '20px', height: '20px', marginLeft: '8px', flexShrink: 0, color: 'var(--selected)' }} />
           <span className={styles['field-label']}>בחירת תאריכים:</span>
         </div>
         <div className={styles['dates-row']}>

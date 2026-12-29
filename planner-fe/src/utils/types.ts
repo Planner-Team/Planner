@@ -1,4 +1,3 @@
-import mongoose, { ObjectId, Types } from 'mongoose';
 import { Dayjs } from 'dayjs';
 
 export const ROLES = {
@@ -96,8 +95,8 @@ export interface Team {
 export interface Slot {
   users: string[];
   date: string;
-  shift?: Types.ObjectId | string;
-  _id?: Types.ObjectId | string;
+  shift?: string;
+  _id?: string;
   teamLeadNote?: string;
   globalTasks?: { task: string; completed: boolean }[];
   departmentResponsible?: string;
@@ -154,7 +153,7 @@ export interface SlotWithTasks {
   slotTask: SlotTask | null;
 }
 export interface Shift {
-  _id?: Types.ObjectId | string;
+  _id?: string;
   title: string;
   color: string;
   type: 'shift' | 'chore' | 'absence';
@@ -217,22 +216,12 @@ export interface propDrilling {
   setSelectedUsers: React.Dispatch<React.SetStateAction<User[]>>;
 }
 export interface SlotTask {
-  _id: ObjectId;
+  _id: string;
   slotId: string;
-  taskByUser:
-    | [
-        {
-          user: User;
-          tasks: [
-            {
-              _id?: string
-              task: string;
-              completed: boolean;
-            },
-          ];
-        },
-      ]
-    | null;
+  taskByUser: Array<{
+    user: User;
+    tasks: Array<{ _id?: string; task: string; completed: boolean }>;
+  }> | null;
   teamLeadNote: string;
   date: Date;
 }

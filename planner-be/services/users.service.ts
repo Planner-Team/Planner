@@ -30,7 +30,6 @@ export const addUserAction = async (userDto: Express.User) => {
           { _id: teamId },
           { $push: { members: user._id } },
           {
-            new: true,
             runValidators: true,
           }
         );
@@ -107,7 +106,6 @@ export const UpdateOneTeamAction = async (
       { _id: userDto.teamViewPermissions[0] },
       { $push: { members: checkUser._id } },
       {
-        new: options.isNew,
         runValidators: options.toRunValidators,
       }
     );
@@ -177,7 +175,6 @@ export const updatePermissionForTeamAction = async (
       { _id: teamId },
       { $addToSet: { members: checkUser._id } },
       {
-        new: true,
         runValidators: true,
       }
     );
@@ -232,7 +229,6 @@ export const UpdateOneUserWithoutSetAction = async (
       { _id: userId },
       { ...userDto, teamViewPermissions: uniqueTeamViewPermissions },
       {
-        new: true,
         runValidators: true,
       }
     );
@@ -248,7 +244,6 @@ export const deleteUserPromisesAction = async (teamId: any, userId: any) => {
       { _id: teamId },
       { $pull: { members: userId } },
       {
-        new: true,
         runValidators: true,
       }
     ),
@@ -256,7 +251,6 @@ export const deleteUserPromisesAction = async (teamId: any, userId: any) => {
       { team: teamId },
       { $pull: { users: userId } },
       {
-        new: true,
         runValidators: true,
       }
     ),

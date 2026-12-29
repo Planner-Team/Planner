@@ -15,7 +15,6 @@ const createFakeSlot = (props: createSlotProps): void => {
     users: props.users,
     date: new Date(),
     shift: props.shift,
-    tasks: props.tasks,
     teamLeadNote: "888",
     globalTasks: [
       {

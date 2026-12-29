@@ -13,7 +13,7 @@ const ssoConfig: SsoConfig = {
   entryPoint: process.env.SSO_ENTRY_POINT,
   issuer: process.env.SERVER_URL,
   callbackUrl: `${process.env.CALLBACK_URL}`,
-  authnContext: process.env.SSO_AUTHN_CONTEXT,
+  authnContext: process.env.SSO_AUTHN_CONTEXT as unknown as string[],
   cert: process.env.SSO_CERT ?? "local-dev-placeholder",
   signatureAlgorithm: "sha256",
   identifierFormat: "",
@@ -39,7 +39,7 @@ export const ssoStrategy = new Strategy(
   }
 );
 
-passport.use("sso", ssoStrategy);
+passport.use("sso", ssoStrategy as unknown as passport.Strategy);
 
 passport.serializeUser(
   (user: Express.User, done: (err: any, user: Express.User) => void) => {

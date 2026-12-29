@@ -84,7 +84,7 @@ const user = new Schema<Express.User>(
         "אחר",
       ],
       default: "אחר",
-    }
+    },
     section: {
       type: String,
       enum: ["אזור 1", "אזור 2", "אזור 3", "אזור 4", "אזור 5", "אזור 6", "אזור 7", "אזור ראשי", "אחר", null],

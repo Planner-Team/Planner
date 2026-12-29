@@ -10,7 +10,7 @@ import {
 } from '../../utils/types';
 import styles from './DepartmentTable.module.css';
 import UserCardComponent from './UserCardComponent';
-import UserStatusCardComponent from './UserStatusCardComponent ';
+import UserStatusCardComponent from './UserStatusCardComponent';
 import { useEffect, useMemo, useState } from 'react';
 
 const PopoverContentComponent = ({

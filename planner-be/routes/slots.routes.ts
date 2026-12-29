@@ -40,7 +40,7 @@ slotRouter.post(
   "/get-all/:socketId",
   verify,
   async (req: CustomRequestBody<GetAllSlotsFilters>, res) => {
-    const status = await getAllSlots(req.body, req.user, req.params.socketId);
+    const status = await getAllSlots(req.body, req.user, req.params.socketId as string);
     if (status.code !== 200) {
       res.status(status.code).json({ msg: status.msg });
     }
@@ -52,7 +52,7 @@ slotRouter.post(
   "/create/:socketId",
   [verify, slotUsersToIds],
   async (req: AuthenticatedRequest, res) => {
-    const status = await createSlot(req.body, req.user, req.params.socketId);
+    const status = await createSlot(req.body, req.user, req.params.socketId as string);
     if (status.code !== 200) {
       res.status(status.code).json({ msg: status.msg });
     } else res.status(status.code).json({ slot: status.slot });

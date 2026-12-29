@@ -43,7 +43,10 @@
     "xlsx-style": "^0.8.13"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.19.43",
     "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^5.9.3",
     "vite": "^8.4.6"
   }
 }

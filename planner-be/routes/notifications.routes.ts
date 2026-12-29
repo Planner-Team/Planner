@@ -72,7 +72,7 @@ notificationRouter.put(
     
     const notification = await updateNotification(
       req.user,
-      req.params.notificationId,
+      req.params.notificationId as string,
       req.body.messages
     );
 
@@ -91,7 +91,7 @@ notificationRouter.delete(
   async (req: AuthenticatedRequest, res) => {
     const notification = await deleteNotification(
   
-      req.params.notificationId,
+      req.params.notificationId as string,
       req.user
     );
     if (notification.code === 200) {

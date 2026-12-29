@@ -6,10 +6,8 @@ import {
   SlotTask,
 } from '../../utils/types';
 import { format } from 'date-fns';
-import parse from 'date-fns/parse';
-import startOfWeek from 'date-fns/startOfWeek';
-import getDay from 'date-fns/getDay';
-import enUS from 'date-fns/locale/he';
+import { parse, startOfWeek, getDay } from 'date-fns';
+import { he as heLocale } from 'date-fns/locale';
 import moment from 'moment';
 import './DayScreen.scss';
 import React, { useState, useEffect, useRef } from 'react';
@@ -30,7 +28,7 @@ import { toJS } from 'mobx';
 import { getTextColor } from '../../utils/getTextColor';
 import dayjs from 'dayjs';
 const locales = {
-  he: enUS,
+  he: heLocale,
 };
 
 const localizer = dateFnsLocalizer({

@@ -134,7 +134,7 @@ userRouter.get(
   "/get-one-user/:socketId",
   verify,
   async (req: AuthenticatedRequest, res) => {
-    const status = await getOneUser(req.user, req.params.socketId);
+    const status = await getOneUser(req.user, req.params.socketId as string);
     if (status.code !== 200) {
       res.status(status.code).json({ msg: status.msg });
     } else res.status(status.code).json({ slots: status.msg });
@@ -157,7 +157,7 @@ userRouter.get(
   verify,
   async (req: AuthenticatedRequest, res) => {
     const { section } = req.params;
-    const status = await getSectionManagers(req.user, section);
+    const status = await getSectionManagers(req.user, section as string);
     if (status.code !== 200) {
       res.status(status.code).json({ msg: status.msg });
     } else
@@ -169,7 +169,7 @@ userRouter.get(
   verify,
   async (req: AuthenticatedRequest, res) => {
     const { departmentId } = req.params;
-    const status = await getDepartmentUsers(req.user, departmentId);
+    const status = await getDepartmentUsers(req.user, departmentId as string);
     if (status.code !== 200) {
       res.status(status.code).json({ msg: status.msg });
     } else

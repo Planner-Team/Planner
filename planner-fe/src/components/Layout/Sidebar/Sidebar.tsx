@@ -1,5 +1,6 @@
 import {
   FunctionComponent,
+  ReactElement,
   useState,
 } from 'react';
 import {
@@ -124,7 +125,7 @@ const Sidebar: FunctionComponent<SidebarProps> = ({
 
   type NavItem = {
     key: string;
-    icon: JSX.Element;
+    icon: ReactElement;
     label: string;
     path?: string;
     url?: string;

@@ -37,8 +37,7 @@ import { observer } from 'mobx-react';
 import SelectedTable from './SelectedTable';
 import html2canvas from 'html2canvas';
 import { Workbook } from 'exceljs';
-import { Types } from 'mongoose';
-import PopoverContentComponent from './PopoverContentComponent ';
+import PopoverContentComponent from './PopoverContentComponent';
 import {getTextColor} from '../../utils/getTextColor';
 
 interface props {

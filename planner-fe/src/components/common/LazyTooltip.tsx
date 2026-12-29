@@ -14,15 +14,16 @@ export const LazyTooltip = ({
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const child = cloneElement(children, {
+  const childElement = children as React.ReactElement<any>;
+  const child = cloneElement(childElement, {
     onMouseEnter: (e: React.MouseEvent) => {
       setMounted(true);
       setOpen(true);
-      children.props.onMouseEnter?.(e);
+      childElement.props.onMouseEnter?.(e);
     },
     onMouseLeave: (e: React.MouseEvent) => {
       setOpen(false);
-      children.props.onMouseLeave?.(e);
+      childElement.props.onMouseLeave?.(e);
     },
   });
   if (!mounted) child;

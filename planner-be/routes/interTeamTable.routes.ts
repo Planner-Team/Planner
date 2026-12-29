@@ -16,7 +16,7 @@ tableRouter.get(
   verify,
   async (req: AuthenticatedRequest, res) => {
     const { isBlock } = req.params;
-    const status = await getAllTables(req.user, isBlock);
+    const status = await getAllTables(req.user, isBlock as string);
     if (status.code !== 200) {
       res.status(status.code).json({ msg: status.msg });
     } else res.status(status.code).json({ allTables: status.allTables });

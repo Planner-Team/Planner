@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Types } from 'mongoose';
 import { observer } from 'mobx-react';
 import { useAppState } from '../../state/appState';
 import ShiftBoard from '../AssignPage/shiftBoard/ShiftBoard';
@@ -9,7 +8,7 @@ const NotesPage = observer(() => {
 
   const [allowRemove, setAllowRemove] = useState<boolean>(false);
 
-  const deleteSlot = async (slotId: Types.ObjectId) => {
+  const deleteSlot = async (slotId: string) => {
     await appState.deleteSlot(slotId.toString());
     setAllowRemove(false);
   };

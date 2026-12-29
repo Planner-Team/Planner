@@ -39,7 +39,7 @@ const TourIntroModal = ({ open, onStart, onClose }: TourIntroModalProps) => {
       centered
       closable={false}
       width={420}
-      zIndex={0000}
+      zIndex={0}
       className="planner-tour-end-modal planner-tour-intro-modal"
     >
       <div className="planner-tour-end planner-tour-intro" dir="rtl">

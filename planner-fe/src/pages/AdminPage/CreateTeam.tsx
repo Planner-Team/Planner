@@ -10,7 +10,6 @@ import {
 import React, { useState } from 'react';
 import { useAppState } from '../../state/appState';
 import { Team, TypeOfTeam } from '../../utils/types';
-import mongoose from 'mongoose';
 import UsersScreen from '../Users/UsersScreen';
 import { CloseOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import style from './adminPage.module.css';
@@ -48,7 +47,7 @@ const CreateTeam = (props: Props) => {
     }
 
     const newTeam: Team = {
-      _id: new mongoose.Types.ObjectId().toString(),
+      _id: Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join(''),
       name: teamName,
       members: [],
       display: {

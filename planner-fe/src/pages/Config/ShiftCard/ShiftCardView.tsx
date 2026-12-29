@@ -15,12 +15,11 @@ import DayCheckboxConfig from '../DayCheckboxConfig/DayCheckboxConfig';
 import StaticTasksModal from './StaticTasksModal';
 import styles from './ShiftCard.module.css';
 import { DragHandle } from '../DragHandle/DragHandle';
-import { ReactComponent as SliderIcon } from '../../../media/Definitions/prime_sort-amount-up2.svg';
+import SliderIcon from '../../../media/Definitions/prime_sort-amount-up2.svg';
 
 import { useAppState } from '../../../state/appState';
 import ScaleValue from '../ScaleValue/ScaleValue';
 import frame from '../../../media/task/Frame.svg';
-import { ReactComponent as FrameIcon } from '../../../media/task/Frame.svg';
 import ReloadArchive from '../../../media/Definitions/reload-outline.svg';
 import ColorConfig from '../ColorConfig/ColorConfig';
 
@@ -198,7 +197,7 @@ const ShiftCardView = ({
                   data-tour="config-card-static-tasks"
                   style={{ backgroundColor: elementColor, color: textColor }}
                 >
-                  <FrameIcon style={{ fill: 'currentColor', width: 13, height: 13 }} />
+                  <img src={frame} alt="" style={{ fill: 'currentColor', width: 13, height: 13 }} />
                 </Button>
               </Tooltip>
             )}
@@ -214,7 +213,7 @@ const ShiftCardView = ({
                   }}
                   style={{ backgroundColor: elementColor }}
                 >
-                  <SliderIcon style={{ fill: 'currentColor', width: 13, height: 13 }} />
+                  <img src={SliderIcon} alt="" style={{ fill: 'currentColor', width: 13, height: 13 }} />
                 </Button>
               </Tooltip>
               <ScaleValue

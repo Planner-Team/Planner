@@ -292,7 +292,6 @@ export const updateDepartment = async (
     try {
       return {
         team: await DepartmentModel.updateOne({ _id: departmentId }, departmentDto, {
-          new: true,
           runValidators: true,
         }),
         code: 200,
