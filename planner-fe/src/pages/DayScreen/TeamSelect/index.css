@@ -1,0 +1,14 @@
+.ant-select .ant-tree-select .ant-select-outlined {
+    width: 20vw;
+  }
+  
+
+  .tree >*{
+    min-height: 5.5vh;
+    max-height: 5.5vh;
+    overflow-y: auto;
+  }
+
+  .tree>*::-webkit-scrollbar{
+    display: none;
+  }

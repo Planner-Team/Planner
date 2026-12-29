@@ -1,0 +1,51 @@
+.wrap {
+  height: 23.5vh;
+  width: 70%;
+  border-radius: 10px;
+  background-color: white;
+}
+
+.head {
+  height: 5vh;
+  width: 96%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detailsClass {
+  display: flex;
+  font-weight: bolder;
+  width: 21%;
+  height: 5vh;
+}
+
+.liBulletClass::marker {
+  font-size: 1.5rem;
+}
+
+.graph {
+  width: 100%;
+  height: 22vh;
+}
+
+.tooltip-container {
+  width: 15vw;
+  height: 18vh;
+  padding: 0.5rem;
+  background-color: rgba(202, 202, 202, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 40vw;
+  border-radius: 10px;
+}
+
+.bar-container {
+  display: flex;
+  justify-content: center;
+  width: 95%;
+  height: 95%;
+  background-color: white;
+}

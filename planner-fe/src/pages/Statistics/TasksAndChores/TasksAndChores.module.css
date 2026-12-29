@@ -1,0 +1,226 @@
+.part3 {
+  flex: 35;
+  min-height: 0;
+  display: flex;
+  gap: var(--stats-gap);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.colTasks,
+.colChores {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.8vh 0.8vw;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.colTasks {
+  flex: 0 0 calc(2 * var(--stats-card-width) + var(--stats-gap));
+  min-width: 0;
+}
+
+.colChores {
+  flex: 1;
+}
+
+.greenTitle {
+  position: relative;
+  color: white;
+  background-color: var(--selected);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: -0.8vh -0.8vw 0 -0.8vw;
+  padding: 0.8vh 0.8vw;
+  border-radius: 8px 8px 0 0;
+}
+
+.searchButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 8px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchButton:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #fff;
+}
+
+.dataTableWrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -0.8vw;
+  box-sizing: border-box;
+}
+
+.dataTable {
+  width: 100%;
+}
+
+.dataTable .ant-table {
+  border-radius: 0;
+  border: none;
+  background: transparent;
+}
+
+.dataTable .ant-table-container {
+  border: none !important;
+}
+
+.dataTable .ant-table-thead > tr > th {
+  background: #e2eded;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border: 1px solid #f0f0f0;
+  padding: 5px 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+.dataTable .ant-table-tbody > tr > td {
+  border: 1px solid #f0f0f0;
+  padding: 5px 8px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.dataTable .ant-table-tbody > tr:hover > td {
+  background: #f0fbfb !important;
+}
+
+.dataTable .ant-table-column-sorter-up.active,
+.dataTable .ant-table-column-sorter-down.active {
+  color: var(--selected);
+}
+
+.colChores .dataTable .ant-table {
+  table-layout: fixed;
+}
+
+.colChores .dataTable .ant-table-thead > tr > th:nth-child(1),
+.colChores .dataTable .ant-table-thead > tr > th:nth-child(2),
+.colChores .dataTable .ant-table-tbody > tr > td:nth-child(1),
+.colChores .dataTable .ant-table-tbody > tr > td:nth-child(2) {
+  width: 30%;
+}
+
+.colChores .dataTable .ant-table-thead > tr > th:nth-child(3),
+.colChores .dataTable .ant-table-thead > tr > th:nth-child(4),
+.colChores .dataTable .ant-table-tbody > tr > td:nth-child(3),
+.colChores .dataTable .ant-table-tbody > tr > td:nth-child(4) {
+  width: 20%;
+  text-align: center;
+}
+
+.colChores .dataTable .ant-table-tbody > tr > td:nth-child(1),
+.colChores .dataTable .ant-table-tbody > tr > td:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.taskStatusTable {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.taskStatusTable .ant-table-thead > tr > th:first-child {
+  width: 65%;
+}
+
+.taskStatusTable .ant-table-thead > tr > th:nth-child(2),
+.taskStatusTable .ant-table-thead > tr > th:nth-child(3) {
+  width: 17.5%;
+}
+
+.taskStatusTable .ant-table-thead > tr > th:first-child,
+.taskStatusTable .ant-table-tbody > tr > td:first-child {
+  text-align: right;
+}
+
+
+.kindBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.kindChore {
+  background: #e6f7f7;
+  color: var(--selected);
+}
+
+.kindAbsence {
+  background: #fff1e6;
+  color: #d46b00;
+}
+
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  font-size: 0.9rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.emptyText {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.emptyHint {
+  font-size: 0.8rem;
+  color: #888;
+  line-height: 1.4;
+}
+
+
+.dataTableWrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dataTableWrap::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 8px;
+}
+
+.dataTableWrap::-webkit-scrollbar-thumb {
+  background: var(--selected);
+  border-radius: 8px;
+}
+
+.dataTableWrap::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}

@@ -1,0 +1,21 @@
+.wrap {
+  width: 150px;
+  height: 70px;
+  display: flex;
+  border-bottom: 2px solid silver;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem;
+  margin-left: 1vw;
+}
+
+.text {
+  font-size: small;
+  font-weight: 700;
+}
+
+.color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}

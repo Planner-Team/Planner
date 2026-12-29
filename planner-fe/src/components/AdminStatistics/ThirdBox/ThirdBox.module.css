@@ -1,0 +1,10 @@
+.wrap {
+  height: 32.5vh;
+  width: 100%;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  margin-top: 2vh;
+  margin-bottom: 1.5vh;
+}

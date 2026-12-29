@@ -1,0 +1,154 @@
+
+.leftSider {
+  display: flex;
+  direction: rtl;
+  flex-direction: column;
+  align-items: start;
+  margin-right: 0.4vw;
+  height: 100%;
+  justify-content: space-between;
+  gap: 1.5vh;
+  padding-block: 0.75rem;
+}
+
+
+.leftSider.assignmentMode {
+  align-items: stretch;
+  margin-right: 0;
+  justify-content: flex-start;
+  gap: 0;
+  padding-right: 0.4vw;
+  overflow: hidden;
+}
+
+.componentsWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  transition: gap 0.3s ease;
+}
+
+.component {
+  flex-shrink: 0;
+  min-height: 0;
+  max-width: 100%;
+}
+
+.spacer {
+  flex: 1;
+  min-height: 0.5vh;
+}
+
+.readonlyLayout .componentsWrapper {
+  gap: 0.4vh;
+}
+
+.pakashWrapper {
+  padding: 0 10px;
+}
+
+.footerSignature {
+  flex-shrink: 0;
+  width: 100%;
+  margin-bottom: -1rem;
+  padding: 0.3rem 0.4rem 0;
+  text-align: center;
+  direction: rtl;
+  font-family: 'NotoSansHebrew-Variable';
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #000;
+  user-select: none;
+  white-space: nowrap;
+}
+
+:global(.dark) .footerSignature {
+  color: var(--text-color, #e0e0e0);
+}
+
+.componentsWrapper :global(.list::-webkit-scrollbar),
+.componentsWrapper :global([class*='list']::-webkit-scrollbar),
+.componentsWrapper :global([class*='List']::-webkit-scrollbar) {
+  width: 6px;
+  height: 6px;
+}
+
+.componentsWrapper :global(.list::-webkit-scrollbar-track),
+.componentsWrapper :global([class*='list']::-webkit-scrollbar-track),
+.componentsWrapper :global([class*='List']::-webkit-scrollbar-track) {
+  background: transparent;
+}
+
+.componentsWrapper :global(.list::-webkit-scrollbar-thumb),
+.componentsWrapper :global([class*='list']::-webkit-scrollbar-thumb),
+.componentsWrapper :global([class*='List']::-webkit-scrollbar-thumb) {
+  min-height: 60%;
+  background-color: var(--selected);
+  border-radius: 8px;
+}
+
+.componentsWrapper :global(.list .item),
+.componentsWrapper :global([class*='list'] [class*='item']),
+.componentsWrapper :global([class*='List'] [class*='item']) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.assignmentMode {
+  overflow: hidden;
+}
+
+.assignmentMode .componentsWrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+.assignmentMode .componentFlex {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.assignmentMode .componentFlex.storageEmpty {
+  flex: 0 1 auto;
+  overflow: visible;
+  min-height: auto;
+  height: auto;
+}
+
+.assignmentMode .spacer {
+  flex: 0 0 0.5vh;
+  min-height: 0.5vh;
+}
+
+@media (max-height: 700px) {
+  .componentsWrapper {
+    gap: 0.5vh;
+  }
+
+  .component {
+    margin-bottom: 0.25vh;
+  }
+}
+
+@media (max-height: 500px) {
+  .componentsWrapper {
+    gap: 0.3vh;
+  }
+}
+
+.componentsWrapper,
+.component {
+  width: 100%;
+  min-width: 0;
+}
+
+.component * {
+  max-width: 100%;
+}

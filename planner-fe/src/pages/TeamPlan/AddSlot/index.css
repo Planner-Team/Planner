@@ -1,0 +1,6 @@
+.ant-radio-button-wrapper:not(:first-child)::before {
+  display: none !important;
+}
+.ant-radio-button-wrapper {
+  border-inline-start-width: 1px !important;
+}

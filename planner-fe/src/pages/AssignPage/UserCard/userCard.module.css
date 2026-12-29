@@ -1,0 +1,144 @@
+.wrap {
+  display: flex;
+  width: 90%;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0;
+}
+
+.user-card {
+  background-color: var(--card);
+  width: 8vw;
+  padding: 0.3vh 0.4vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  overflow: visible;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e6e9ef;
+  gap: 8px;
+  border-radius: var(--card-radius);
+}
+
+.user-card:hover {
+  cursor: pointer;
+  opacity: 1;
+  background-color: rgb(210, 227, 255);
+  transition: background-color 0.4s ease;
+}
+
+.user-card:active {
+  cursor: pointer;
+}
+
+.name-wrapper {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.name {
+  white-space: nowrap;
+  font-size: 0.8em;
+  font-weight: 600;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.username {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.65em;
+  max-width: 80%;
+}
+
+.profil {
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: var(--card-radius);
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+  overflow: hidden;
+}
+
+.profil img,
+.profil > * {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--card-radius);
+  object-fit: cover;
+}
+
+.absencedTitle {
+  z-index: 1;
+  color: red;
+  text-align: center;
+  align-items: center;
+  display: flex;
+}
+
+.absenced-user-card {
+  filter: brightness(70%);
+  display: flex;
+  color: rgb(202, 202, 202);
+}
+
+.absence-title {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #d9363e;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.75em;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(
+    100% - 0.6vw
+  ); /* match the card width (container has 0.3vw padding-inline) */
+  padding: 2px 8px;
+  border-radius: 8px 8px 0 0;
+}
+
+.container {
+  position: relative;
+  filter: brightness(100%);
+  padding-inline: 0.3vw;
+}
+
+.Xbtn {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  color: #d9534f;
+  font-size: 1.1em;
+  z-index: 10;
+  cursor: pointer;
+  line-height: 1;
+  background: #fff;
+  border-radius: 50%;
+  text-shadow: 0 0 2px #fff;
+}
+
+.Xbtn:hover {
+  color: #a00;
+  transform: scale(1.1);
+}
+.user-card img {
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: var(--card-radius);
+  object-fit: cover;
+}

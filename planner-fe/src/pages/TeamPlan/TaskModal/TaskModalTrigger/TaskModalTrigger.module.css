@@ -1,0 +1,25 @@
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--homePageCard);
+  border: 1px solid #808080;
+  color: #666;
+  padding: 4px 8px;
+  border-radius: var(--card-radius);
+  cursor: pointer;
+  font-size: 0.77rem;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background: var(--selected);
+    color: white;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+}

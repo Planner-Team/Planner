@@ -1,0 +1,771 @@
+.content {
+  direction: rtl;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.menu-header {
+  width: 100%;
+  justify-content: center;
+  display: flex;
+  background-color: var(--background-color);
+  border: none !important;
+}
+
+.menu-header > li {
+  color: rgb(0, 0, 0) !important;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.field-label {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.select-input {
+  width: 100%;
+  direction: rtl;
+}
+
+.dates-row {
+  display: flex;
+  gap: 40px;
+  justify-content: flex-start;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.date-picker-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.date-label {
+  font-size: 13px;
+  color: #555;
+}
+
+.date-picker {
+  width: 160px;
+  direction: ltr;
+}
+
+.time-row {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+}
+
+.time-picker-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.time-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.time-picker-input {
+  width: 100%;
+  direction: ltr;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.submit-button {
+  background-color: var(--selected);
+  color: white;
+  margin-top: 5vh;
+}
+
+.submit-button:hover,
+.submit-button:focus,
+.submit-button:active {
+  background-color: var(--selected) !important;
+  border-color: var(--selected) !important;
+  color: white !important;
+}
+
+.history-container {
+  width: 100%;
+  min-height: 200px;
+}
+
+
+.certificatesContainer {
+  padding: 16px;
+  width: 100%;
+}
+
+.certificatesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.certificatesHeader h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.countBadge {
+  background: #26bfbf;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.certificatesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.approvalCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.approvalCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.approvalHeader {
+  padding: 10px 12px;
+  flex-shrink: 0;
+}
+
+.approvalTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.3;
+}
+
+.otherBadge {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.approvalBody {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.approvalUser {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.approvalLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.approvalValue {
+  font-size: 0.85rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.approvalDates {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #374151;
+  font-size: 0.8rem;
+}
+
+.approvalIcon {
+  color: #26bfbf;
+  font-size: 12px;
+}
+
+.dateRange {
+  font-weight: 500;
+}
+
+.approvalDetails {
+  background: #f9fafb;
+  border-radius: 6px;
+  padding: 8px;
+  border-right: 3px solid #26bfbf;
+  max-height: 60px;
+  overflow-y: auto;
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.detailsContent {
+  font-size: 0.8rem;
+  color: #374151;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.requestDate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.requestDateIcon {
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.approvalFooter {
+  padding: 8px 12px;
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.approveBtn,
+.rejectBtn {
+  flex: 1;
+  height: 32px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+}
+
+.approveBtn {
+  background: #52c41a;
+  border-color: #52c41a;
+  color: #fff;
+}
+
+.approveBtn:hover {
+  background: #73d13d !important;
+  border-color: #73d13d !important;
+}
+
+.rejectBtn {
+  background: #fff;
+  border-color: #ff4d4f;
+  color: #ff4d4f;
+}
+
+.rejectBtn:hover {
+  background: #fff1f0 !important;
+  border-color: #ff4d4f !important;
+}
+
+.statusBadge {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.statusBadge[data-status="approved"] {
+  background: #f6ffed;
+  color: #52c41a;
+  border: 1px solid #b7eb8f;
+}
+
+.statusBadge[data-status="rejected"] {
+  background: #fff1f0;
+  color: #ff4d4f;
+  border: 1px solid #ffa39e;
+}
+
+.statusBadge[data-status="pending"] {
+  background: #fffbe6;
+  color: #faad14;
+  border: 1px solid #ffe58f;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #9ca3af;
+  min-height: 400px;  
+  width: 100%;   
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.emptyState p {
+  font-size: 1rem;
+  margin: 0;
+}
+.approvalDetails::-webkit-scrollbar {
+  width: 4px;
+}
+
+.approvalDetails::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.approvalDetails::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 2px;
+}
+
+.approvalDetails::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@media (max-width: 900px) {
+  .certificatesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .certificatesGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .approvalFooter {
+    flex-direction: column;
+  }
+  
+  .approveBtn,
+  .rejectBtn {
+    width: 100%;
+  }
+}
+
+
+.historyContainer {
+  padding: 16px;
+  width: 100%;
+}
+
+.historySummary {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.summaryItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.summaryItem[data-type="approved"] {
+  background: #f6ffed;
+  color: #52c41a;
+  border: 1px solid #b7eb8f;
+}
+
+.summaryItem[data-type="rejected"] {
+  background: #fff1f0;
+  color: #ff4d4f;
+  border: 1px solid #ffa39e;
+}
+
+.summaryItem[data-type="pending"] {
+  background: #fffbe6;
+  color: #faad14;
+  border: 1px solid #ffe58f;
+}
+
+.historyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.historyCard {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.historyCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.historyHeader {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.historyTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.3;
+}
+
+.historyStatus {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.historyBody {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.historyUser {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.historyLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.historyValue {
+  font-size: 0.85rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.historyDates {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #374151;
+  font-size: 0.8rem;
+}
+
+.historyIcon {
+  color: #26bfbf;
+  font-size: 12px;
+}
+
+.historyDateRange {
+  font-weight: 500;
+}
+
+.historyDetails {
+  background: #f9fafb;
+  border-radius: 6px;
+  padding: 8px;
+  border-right: 3px solid #26bfbf;
+  max-height: 60px;
+  overflow-y: auto;
+}
+
+.historyDetailsHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.historyDetailsContent {
+  font-size: 0.8rem;
+  color: #374151;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.historyRequestDate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.historyRequestDateIcon {
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.historyResponse {
+  background: #ebfbfb;
+  border-radius: 6px;
+  padding: 6px 8px;
+  border-right: 3px solid var(--selected) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.historyResponseLabel {
+  font-size: 0.7rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.historyResponseValue {
+  font-size: 0.85rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.historyResponseDate {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.historyDetails::-webkit-scrollbar {
+  width: 4px;
+}
+
+.historyDetails::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.historyDetails::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 2px;
+}
+
+.historyDetails::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.historyFooter {
+  padding: 8px 12px;
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.historyFooter .statusBadge {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.historyFooter .statusBadge[data-status="approved"] {
+  background: #f6ffed;
+  color: #52c41a;
+  border: 1px solid #b7eb8f;
+}
+
+.historyFooter .statusBadge[data-status="rejected"] {
+  background: #fff1f0;
+  color: #ff4d4f;
+  border: 1px solid #ffa39e;
+}
+
+.historyFooter .statusBadge[data-status="pending"] {
+  background: #fffbe6;
+  color: #faad14;
+  border: 1px solid #ffe58f;
+}
+
+@media (max-width: 900px) {
+  .historyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .historyGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .historySummary {
+    flex-direction: column;
+  }
+}
+.dateRow,
+.dateRowSecond {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  justify-content: flex-start;
+}
+
+.dateRowOld {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #374151;
+  font-size: 0.8rem;
+}
+
+.dateLabel {
+  font-weight: 600;
+  color: #374151;
+}
+
+.dateValue {
+  color: #1f2937;
+}
+
+.timeValue {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.approvalDates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.approvalIcon {
+  color: #26bfbf;
+  font-size: 12px;
+}
+
+.approvalIcon {
+  color: #26bfbf;
+  font-size: 12px;
+}
+
+.historyDates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.historyIcon {
+  color: #26bfbf;
+  font-size: 12px;
+}
+
+.historyDateRange {
+  font-weight: 500;
+}
+.ant-modal-root .ant-modal {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}

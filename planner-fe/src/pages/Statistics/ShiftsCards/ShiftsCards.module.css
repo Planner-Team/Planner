@@ -1,0 +1,184 @@
+.part {
+  flex: 25;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.partTitle {
+  font-size: 1.2rem;
+  padding: 1px;
+  font-weight: 600;
+}
+
+.cardsRow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: var(--stats-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: rtl;
+  align-items: stretch;
+  padding-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.cardsRow::-webkit-scrollbar {
+  height: 8px;
+}
+
+.cardsRow::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cardsRow::-webkit-scrollbar-thumb {
+  background: var(--selected);
+  border-radius: 8px;
+}
+
+.cardWrapper {
+  flex-shrink: 0;
+  width: var(--stats-card-width);
+  min-width: 160px;
+  height: 100%;
+}
+
+.cardWrapper > * {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.emptyState {
+  color: #999;
+  font-size: 0.95rem;
+  padding: 1vh 0;
+}
+
+.statCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: box-shadow 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.statCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.statCardHeader {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.statCardTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.statCardBody {
+  padding: 16px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.statCardTime {
+  text-align: center;
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: #1f2937;
+}
+
+.statBoxesRow {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.statBox {
+  flex: 0 0 auto;
+  width: 80px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px solid;
+  border-radius: 8px;
+  padding: 3px 8px;
+  background: #f9fafb;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.statBoxNumber {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.statCardFooter {
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shiftsBtn {
+  font-size: 0.85rem;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #1f2937;
+  font-weight: 500;
+  padding: 4px 14px;
+  height: 30px;
+  min-width: 100px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settingsBtn {
+  width: 35px;
+  height: 30px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.settingsBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-height:920px){
+  .statCardBody{
+    padding: 0;
+  }
+}

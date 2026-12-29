@@ -1,0 +1,645 @@
+/**
+ * Guided tour (driver.js) styling — RTL/Hebrew overrides.
+ * `planner-tour-popover` is attached via driver's popoverClass config.
+ * driver.css is imported before this file, so equal-specificity rules here win.
+ */
+.planner-tour-popover,
+.planner-tour-popover * {
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+}
+
+.planner-tour-popover {
+  direction: rtl;
+  text-align: right;
+  width: 380px;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 22px 24px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(38, 191, 191, 0.28);
+  background: linear-gradient(160deg, #ffffff 0%, #f3fcfc 100%);
+  color: #14343d;
+  box-shadow:
+    0 24px 60px -12px rgba(4, 20, 26, 0.45),
+    0 4px 14px rgba(4, 20, 26, 0.12);
+  overflow: visible;
+}
+
+/* Accent bar across the top of the card */
+.planner-tour-popover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #26bfbf, #7be0d6);
+}
+
+/* Pop-in entrance (overrides driver's plain fade) */
+.driver-fade .planner-tour-popover {
+  animation: tour-pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tour-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.planner-tour-popover .driver-popover-title {
+  display: block;
+  text-align: right;
+  padding-left: 30px; /* clear the close button on the physical left */
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #0f2f38;
+}
+
+/* Small accent dot before the title */
+.planner-tour-popover .driver-popover-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--selected, #26bfbf);
+  box-shadow: 0 0 0 4px rgba(38, 191, 191, 0.18);
+  vertical-align: middle;
+}
+
+.planner-tour-popover .driver-popover-description {
+  display: block;
+  text-align: right;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  font-weight: 400;
+  color: #33525c;
+  /* '\n' in step copy becomes a visible line break (one point per line). */
+  white-space: pre-line;
+}
+
+.planner-tour-popover .driver-popover-close-btn {
+  position: absolute;
+  top: 12px;
+  right: auto;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  color: #5b7a82;
+  background: rgba(4, 20, 26, 0.05);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.planner-tour-popover .driver-popover-close-btn:hover,
+.planner-tour-popover .driver-popover-close-btn:focus {
+  color: #0e7c7c;
+  background: rgba(38, 191, 191, 0.16);
+}
+
+.planner-tour-popover .driver-popover-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(4, 20, 26, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planner-tour-popover .driver-popover-progress-text {
+  text-align: right;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0e7c7c;
+  background: rgba(38, 191, 191, 0.12);
+}
+
+.planner-tour-popover .driver-popover-navigation-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.planner-tour-popover .driver-popover-navigation-btns button {
+  all: unset;
+  box-sizing: border-box;
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+  direction: rtl;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  color: #0e5f63;
+  background: #ffffff;
+  border: 1px solid rgba(38, 191, 191, 0.4);
+  text-shadow: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.planner-tour-popover .driver-popover-navigation-btns button:hover,
+.planner-tour-popover .driver-popover-navigation-btns button:focus {
+  transform: translateY(-1px);
+  background: #f0fbfb;
+  box-shadow: 0 4px 12px rgba(38, 191, 191, 0.2);
+}
+
+/* The accent "next" button (last in DOM) */
+.planner-tour-popover .driver-popover-navigation-btns button:last-child {
+  color: #ffffff;
+  background: linear-gradient(135deg, #26bfbf, #159a9a);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(38, 191, 191, 0.4);
+}
+
+.planner-tour-popover .driver-popover-navigation-btns button:last-child:hover,
+.planner-tour-popover .driver-popover-navigation-btns button:last-child:focus {
+  background: linear-gradient(135deg, #2ccaca, #17a6a6);
+  box-shadow: 0 8px 20px rgba(38, 191, 191, 0.5);
+}
+
+.planner-tour-popover .driver-popover-navigation-btns button.driver-popover-btn-disabled {
+  opacity: 0.45;
+  transform: none;
+  box-shadow: none;
+}
+
+.planner-tour-popover .driver-popover-arrow {
+  display: none;
+}
+
+/* Soft ring around the highlighted element */
+.driver-active-element {
+  outline: 3px solid rgba(38, 191, 191, 0.9) !important;
+  outline-offset: 2px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 8px rgba(38, 191, 191, 0.22) !important;
+  transition: box-shadow 0.2s ease, outline-color 0.2s ease;
+}
+
+/* Dark mode */
+.dark .planner-tour-popover {
+  background: linear-gradient(160deg, #1f3034 0%, #162326 100%);
+  border-color: rgba(38, 191, 191, 0.35);
+  color: #e0f2f2;
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.dark .planner-tour-popover .driver-popover-title {
+  color: #eafafa;
+}
+
+.dark .planner-tour-popover .driver-popover-description {
+  color: #b7d3d6;
+}
+
+.dark .planner-tour-popover .driver-popover-close-btn {
+  color: #9db9bd;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark .planner-tour-popover .driver-popover-footer {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+.dark .planner-tour-popover .driver-popover-progress-text {
+  color: #7be0d6;
+  background: rgba(38, 191, 191, 0.18);
+}
+
+.dark .planner-tour-popover .driver-popover-navigation-btns button {
+  color: #9fe6e6;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(38, 191, 191, 0.45);
+}
+
+.dark .planner-tour-popover .driver-popover-navigation-btns button:hover,
+.dark .planner-tour-popover .driver-popover-navigation-btns button:focus {
+  background: rgba(38, 191, 191, 0.18);
+}
+
+.dark .planner-tour-popover .driver-popover-navigation-btns button:last-child {
+  color: #ffffff;
+  background: linear-gradient(135deg, #26bfbf, #118a8a);
+}
+
+/* ---------- Tour completion modal ---------- */
+.planner-tour-end-modal .ant-modal-content {
+  padding: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(38, 191, 191, 0.25);
+  background: linear-gradient(165deg, #ffffff 0%, #eefbfb 100%);
+  box-shadow:
+    0 28px 70px -16px rgba(4, 20, 26, 0.45),
+    0 6px 18px rgba(4, 20, 26, 0.12);
+}
+
+.planner-tour-end {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 32px 28px;
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+  animation: tour-pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.planner-tour-end::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #26bfbf, #7be0d6, #26bfbf);
+}
+
+.planner-tour-end-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  font-size: 32px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2ccaca, #159a9a);
+  box-shadow:
+    0 0 0 8px rgba(38, 191, 191, 0.14),
+    0 12px 28px rgba(38, 191, 191, 0.4);
+}
+
+.planner-tour-end-star {
+  position: absolute;
+  font-size: 14px;
+  color: #26bfbf;
+  opacity: 0.85;
+  animation: tour-star-twinkle 1.8s ease-in-out infinite;
+}
+
+.planner-tour-end-star--a {
+  top: -12px;
+  right: -18px;
+}
+
+.planner-tour-end-star--b {
+  bottom: -8px;
+  left: -20px;
+  font-size: 11px;
+  animation-delay: 0.5s;
+}
+
+@keyframes tour-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(12deg);
+  }
+}
+
+.planner-tour-end-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f2f38;
+}
+
+.planner-tour-end-text {
+  margin: 0 0 8px;
+  max-width: 310px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #33525c;
+}
+
+.planner-tour-end-hint {
+  margin: 0 0 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b8790;
+}
+
+.planner-tour-end-next {
+  margin: 4px 0 24px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #0e5f63;
+  background: rgba(38, 191, 191, 0.1);
+}
+
+.planner-tour-end-next strong {
+  font-weight: 700;
+}
+
+.planner-tour-end-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.planner-tour-end-btn-icon {
+  margin-right: 6px;
+  font-size: 14px;
+  vertical-align: -1px;
+}
+
+.planner-tour-end-btn--ghost {
+  color: #0e5f63;
+  background: #ffffff;
+  border: 1px solid rgba(38, 191, 191, 0.4);
+  box-shadow: none;
+}
+
+.planner-tour-end-btn--ghost:hover,
+.planner-tour-end-btn--ghost:focus {
+  background: #f0fbfb;
+  box-shadow: 0 4px 12px rgba(38, 191, 191, 0.2);
+}
+
+.planner-tour-end-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 11px 28px;
+  border-radius: 999px;
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #26bfbf, #159a9a);
+  box-shadow: 0 8px 20px rgba(38, 191, 191, 0.42);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.planner-tour-end-btn:hover,
+.planner-tour-end-btn:focus {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px rgba(38, 191, 191, 0.55);
+}
+
+.dark .planner-tour-end-modal .ant-modal-content {
+  background: linear-gradient(165deg, #1f3034 0%, #162326 100%);
+  border-color: rgba(38, 191, 191, 0.35);
+}
+
+.dark .planner-tour-end-title {
+  color: #eafafa;
+}
+
+.dark .planner-tour-end-text {
+  color: #b7d3d6;
+}
+
+.dark .planner-tour-end-hint {
+  color: #86a5aa;
+}
+
+.dark .planner-tour-end-next {
+  color: #9fe6e6;
+  background: rgba(38, 191, 191, 0.16);
+}
+
+.dark .planner-tour-end-btn--ghost {
+  color: #9fe6e6;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(38, 191, 191, 0.45);
+}
+
+/* ---------- Tour intro modal ---------- */
+.planner-tour-intro-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 26px;
+}
+
+.planner-tour-intro-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0e5f63;
+  background: rgba(38, 191, 191, 0.1);
+}
+
+.planner-tour-intro-key kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(38, 191, 191, 0.4);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(4, 20, 26, 0.12);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0f2f38;
+}
+
+.dark .planner-tour-intro-key {
+  color: #9fe6e6;
+  background: rgba(38, 191, 191, 0.16);
+}
+
+.dark .planner-tour-intro-key kbd {
+  color: #eafafa;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(38, 191, 191, 0.45);
+}
+
+/* Click cue: the tour "presses" a button (e.g. a range/view toggle) before
+ * changing the page, so the user sees which control caused the change. */
+.planner-tour-click-ring,
+.planner-tour-click-ripple {
+  position: fixed;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+.planner-tour-click-ring {
+  border-radius: 10px;
+  border: 3px solid #7be0d6;
+  background: rgba(123, 224, 214, 0.14);
+  box-shadow:
+    0 0 0 5px rgba(123, 224, 214, 0.45),
+    0 0 32px 10px rgba(95, 245, 232, 0.9);
+  animation: planner-tour-click-ring 1s ease-out forwards;
+}
+
+/* Bright cursor arrow over the button so the "click" is unmistakable. */
+.planner-tour-click-ring::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-35%, -25%) rotate(-8deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 2 L5 19 L9.5 15 L12.5 22 L15.2 20.8 L12.2 14 L18 14 Z' fill='%23ffffff' stroke='%230b3f44' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.planner-tour-click-ripple {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(123, 224, 214, 0.7) 35%,
+    rgba(38, 191, 191, 0.35) 60%,
+    rgba(38, 191, 191, 0) 74%
+  );
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 24px 6px rgba(95, 245, 232, 0.75);
+  animation: planner-tour-click-ripple 1s ease-out forwards;
+}
+
+@keyframes planner-tour-click-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes planner-tour-click-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+/* Simulated click on the config "+" button during the add-shift tour step. */
+@keyframes planner-tour-click {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(38, 191, 191, 0.9),
+      0 0 22px 6px rgba(38, 191, 191, 0.95);
+  }
+  12% {
+    transform: scale(0.76);
+  }
+  24% {
+    transform: scale(1.08);
+  }
+  36% {
+    transform: scale(1);
+    box-shadow: 0 0 0 24px rgba(38, 191, 191, 0),
+      0 0 30px 8px rgba(38, 191, 191, 1);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(38, 191, 191, 0),
+      0 0 22px 6px rgba(38, 191, 191, 0.95);
+  }
+}
+
+/* antd sets group children to position:static; we need a positioned host
+   for the click-cursor pseudo-element. */
+.planner-config-actions .planner-tour-click {
+  position: relative;
+  /* antd's fixed-position insets would offset a relative element - cancel them. */
+  inset: auto;
+  animation: planner-tour-click 1.5s ease-out infinite;
+  transform-origin: center;
+  outline: 3px solid #26bfbf;
+  outline-offset: 4px;
+  filter: brightness(1.12);
+  z-index: 1;
+}
+
+/* Visible pointer so the step reads as "click the + button". */
+.planner-tour-click::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -14px;
+  bottom: -12px;
+  width: 26px;
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l16 9.5-7.1 1.6L9.6 20z' fill='%23ffffff' stroke='%2316323a' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  animation: planner-tour-cursor 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes planner-tour-cursor {
+  0%,
+  100% {
+    transform: translate(6px, 6px) scale(1);
+  }
+  12% {
+    transform: translate(0, 0) scale(0.78);
+  }
+  24% {
+    transform: translate(0, 0) scale(1);
+  }
+  60% {
+    transform: translate(6px, 6px) scale(1);
+  }
+}
+
+/* Lift the floating buttons above driver's overlay so the click is visible. */
+.planner-config-actions.planner-tour-click-group {
+  z-index: 1000000001;
+}

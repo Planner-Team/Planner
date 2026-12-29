@@ -1,0 +1,44 @@
+.daysContainer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.dayPill {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid;
+  transition: all 0.15s ease;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  text-align: center;
+}
+
+.dayPill:hover {
+  transform: scale(1.05);
+}
+
+.dayPill:active {
+  transform: scale(0.95);
+}
+
+.dayPillCompact {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid;
+  transition: all 0.15s ease;
+}
+.errorContainer {
+  padding: 4px;
+  border-radius: 8px;
+  background-color: #fff2f0;
+}

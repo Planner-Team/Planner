@@ -1,0 +1,103 @@
+.board {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vh;
+  overflow-y: auto;
+  padding: 0vh 0.3vw;
+  box-sizing: border-box;
+}
+
+.board::-webkit-scrollbar {
+  display: none;
+}
+
+.board-row {
+  direction: rtl;
+  display: grid;
+  grid-template-columns: 6.5vw minmax(0, 1fr);
+  gap: 0.5vw;
+  height: 16vh;
+  /* min-height: 18vh; */
+  flex-shrink: 0;
+  /* border: 1px solid gainsboro;
+  border-radius: 12px;   */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.day {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  padding: 0.5vw;
+  background: white;
+
+  border-inline-end: var(--card-border);
+  box-sizing: border-box;
+  border: 1px solid gainsboro;
+  border-radius: 0 12px 12px 0;
+}
+
+.body-cell {
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid gainsboro;
+  border-radius: 12px 0 0 12px;
+
+}
+
+.body-card,
+.body-card .ant-card-body {
+  height: 100%;
+  border-radius: 0;
+}
+
+.shifts {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2vh;
+  padding: 0 0 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: white;
+  box-sizing: border-box;
+}
+
+.shifts::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 8px;
+  overflow: scroll;
+}
+
+.shifts::-webkit-scrollbar-thumb {
+  background: rgb(199, 199, 199);
+  border-radius: 20px;
+}
+
+.shifts::-webkit-scrollbar-thumb:hover {
+  background: rgb(107, 107, 107);
+}
+
+.shifts::-webkit-scrollbar-track {
+  background: var(--background-color);
+  border-radius: var(--card-radius);
+}
+
+/* ===== מצב כהה ===== */
+:global(.dark) .board-row,
+:global(.dark) .day,
+:global(.dark) .shifts {
+  background: #2C3737;
+}
+
+:global(.dark) .day {
+  color: var(--text-color, #e0e0e0);
+}

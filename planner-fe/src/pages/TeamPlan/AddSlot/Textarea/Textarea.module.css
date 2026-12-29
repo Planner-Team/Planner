@@ -1,0 +1,53 @@
+.textarea-wrapper {
+  position: relative;
+  width: 14vw;
+  display: flex;
+}
+
+.textarea-input {
+  width: 14vw;
+  max-height: 9vh;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  resize: none;
+  background-color: #dde3ea;
+  color: #202124;
+}
+
+.textarea-input::placeholder {
+  color: #9aa0a6;
+}
+.textarea-input::-webkit-scrollbar {
+  display: none;
+}
+
+.textarea-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 14vw;
+  background: transparent;
+  overflow: hidden;
+}
+
+.textarea-underline {
+  content: '';
+  position: absolute;
+  height: 2px;
+  left: 50%;
+  background-color: #1a73e8;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.textarea-input:focus + .textarea-underline {
+  transform: scaleX(1);
+  left: 0;
+  transform-origin: center;
+}

@@ -1,0 +1,85 @@
+/* taskInput.module.css */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--background-color);
+  border-radius: 0.6rem;
+  border-right: 3px solid var(--selected);
+  gap: 12px;
+  height: 3.5vh;
+  transition: box-shadow 0.2s;
+}
+
+.container:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.subContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.input {
+  flex: 1;
+  min-width: 200px;
+  height: 32px;
+  border-radius: var(--card-radius) !important;
+}
+
+.displayMode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.displayMode:hover {
+  background: rgba(206, 205, 205, 0.075);
+}
+
+.taskText {
+  flex: 1;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.placeholder {
+  color: #bfbfbf;
+  font-style: italic;
+}
+
+.editIcon {
+  color: #999;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.displayMode:hover .editIcon {
+  opacity: 1;
+}
+
+.deleteContainer {
+  display: flex;
+  align-items: center;
+}
+
+.deleteIcon {
+  cursor: pointer;
+  color: #000;
+  font-size: 19px;
+  padding: 3px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.deleteIcon:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}

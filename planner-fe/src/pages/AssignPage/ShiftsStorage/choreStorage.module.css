@@ -1,0 +1,122 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 0.6vh;
+}
+
+.wrapper.emptyState {
+  flex: 0 1 auto;
+  height: auto;
+}
+
+.wrapper.emptyState .container {
+  overflow: visible;      
+  flex: none;
+  height: auto;             
+  min-height: 0;
+}
+
+.title {
+  font-weight: 600;
+  margin-right: 0.3vw;
+  font-size: 0.8rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 0.3vw;
+  direction: rtl;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--selected) transparent;
+}
+
+.container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.container::-webkit-scrollbar-thumb {
+  min-height: 60%;
+  background-color: var(--selected);
+  border-radius: 8px;
+}
+
+.emptyBox {
+  width: 90%;
+  margin: 1vh auto;
+  padding: 14px 10px;
+  border: 1px dashed #c0c0c0;
+  border-radius: 8px;
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+  background: #fafafa;
+  min-height: 48px;          
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.slot {
+  border-radius: 5px;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  padding: 0.3vh 0.4vw;
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+  direction: rtl;
+  color: rgb(51, 51, 51);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slot:hover {
+  transform: translateX(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  opacity: 1;
+}
+
+.drag {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  color: gray;
+  flex-shrink: 0;
+}
+
+.titleText {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.time {
+  font-size: 0.65rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

@@ -1,0 +1,18 @@
+.ant-menu-submenu-popup .ant-menu-vertical .ant-menu-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.ant-table-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ant-table-body::-webkit-scrollbar-track {
+  background: #faf9f9;
+}
+
+.ant-table-body::-webkit-scrollbar-thumb {
+  background-color: rgb(223, 222, 222);
+  border-radius: 6px;
+}

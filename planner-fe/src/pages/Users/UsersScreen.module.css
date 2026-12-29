@@ -1,0 +1,55 @@
+
+.admin {
+  width: 74vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-right: 3vw;
+}
+.userTable {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 2vh;
+}
+
+.divOfbuttons {
+  display: flex;
+  justify-content: end;
+  gap: 1vw;
+  height: 5vh;
+  margin-top: 2vh;
+;  align-items: center;
+}
+
+.buttons {
+  height: 3vh;
+  margin-top: 1vh;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.deleteTeamConfirm {
+  direction: rtl;
+}
+
+.filterHeadrContiner {
+  width: auto;         
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-right: 3vw;    
+  margin-left: 3vw;     
+  padding-top: 3vh;
+}
+
+.typeButtonsContainer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2vh;
+}

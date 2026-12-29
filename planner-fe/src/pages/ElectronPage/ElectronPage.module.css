@@ -1,0 +1,8 @@
+.electronDiv::-webkit-scrollbar {
+  display: none;
+}
+
+.electronDiv {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
