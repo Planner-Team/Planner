@@ -15,7 +15,7 @@ import { notification } from 'antd';
 const workUrl = `${process.env.REACT_APP_SERVER || ''}`;
 
 function createAxiosClient(token?: string) {
-  const payload = { workURL: workUrl, withCredentials: true };
+  const payload = { baseURL: workUrl, withCredentials: true };
   if (token) {
     (payload as any).headers = {
       Authorization: `Bearer ${token}`,
