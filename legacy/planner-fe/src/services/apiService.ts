@@ -10,6 +10,7 @@ import {
   IInterTeamTable,
 } from '../utils/types';
 import { navigateTo } from '../utils/navigate';
+import { clearUserToken, readUserToken } from '../utils/session';
 import { notification } from 'antd';
 
 const workUrl = `${process.env.REACT_APP_SERVER || ''}`;
@@ -22,10 +23,26 @@ function createAxiosClient(token?: string) {
     };
   }
   const client = axios.create(payload);
+  client.interceptors.response.use(undefined, (error) => {
+    if (token && isLoginExpired(error)) signInAgain();
+    return Promise.reject(error);
+  });
   return client;
 }
 
-let axiosClient = createAxiosClient();
+/** The server marks an expired login with this code. Other 401 answers are not about login. */
+const isLoginExpired = (error: any) =>
+  error?.response?.data?.code === 'AUTH_REQUIRED';
+
+/** Drops the expired token and starts the login of the current environment. */
+const signInAgain = () => {
+  clearUserToken();
+  if (process.env.REACT_APP_ENV === 'dev') window.location.reload();
+  else authenticateUser();
+};
+
+// The first requests of a page are sent before App sets the token
+let axiosClient = createAxiosClient(readUserToken() ?? undefined);
 
 export function setAuthToken(token: string) {
   axiosClient = createAxiosClient(token);
@@ -58,7 +75,8 @@ export const getRole = async () => {
   } catch (err: any) {
     console.error(err);
     console.log(err.response);
-    if (err.response.status === 404) {
+    if (isLoginExpired(err)) return;
+    if (err.response?.status === 404) {
       navigateTo(`/register/${err.response.data.username}`);
     } else {
       navigateTo('/serverError');
@@ -642,6 +660,16 @@ export const getAllDepartments = async () => {
     return res.data.departments;
   } catch (error) {
     throw error;
+  }
+};
+
+/** Members of a group in the organization's directory: managers or coordinators. */
+export const getDirectoryMembers = async (team: string) => {
+  try {
+    const res = await axiosClient.post('/get-directory-members', { team });
+    return res.data;
+  } catch (error) {
+    console.error(error);
   }
 };
 

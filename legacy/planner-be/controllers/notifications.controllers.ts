@@ -3,6 +3,17 @@ import { Notification, NotificationModel } from "../models/notification";
 import { GetAllNotificationFilters } from "../routes/notifications.routes";
 import { User, UserModel } from "../models/user";
 import { TeamModel, Team } from "../models/team";
+import { canViewTeams, isAdmin, sharesTeam } from "../utils/permissions";
+
+/** Notes are written by an admin, or by the lead of the team they belong to. */
+const canWriteNotes = (user: User, teamId: unknown) =>
+  isAdmin(user) || (user.role === "teamLead" && sharesTeam(user, [teamId]));
+
+/** Loads the stored note and checks its team, so the request cannot choose it. */
+const canChangeNote = async (user: User, notificationId: string) => {
+  const note = await NotificationModel.findById(notificationId).lean();
+  return note !== null && canWriteNotes(user, note.team);
+};
 export const getAllNotifications = async (
   filters: GetAllNotificationFilters,
   userAuth: Express.User | undefined
@@ -13,6 +24,8 @@ export const getAllNotifications = async (
   }
   if (typeof userAuth == "undefined") {
     return { code: 400, msg: "Invalid request" };
+  } else if (!canViewTeams(userAuth, [teamId])) {
+    return { code: 403, msg: "Forbidden" };
   } else {
     try {
       const filterObj = {
@@ -41,6 +54,8 @@ export const getMessagesList = async (
 ) => {
   if (typeof user === "undefined") {
     return { code: 400, msg: "Invalid request" };
+  } else if (!canViewTeams(user, [teamId])) {
+    return { code: 403, msg: "Forbidden" };
   } else {
     try {
       const notification = await NotificationModel.findOne({
@@ -69,7 +84,7 @@ export const createNotification = async (
     return { code: 400, msg: "Invalid request" };
   } else {
     try {
-      if (user.role === "admin" || user.role === "teamLead") {
+      if (canWriteNotes(user, notification.team)) {
         await NotificationModel.create(notification);
         return { code: 200 };
       } else return { code: 403, msg: "Forbidden" };
@@ -87,7 +102,7 @@ export const updateNotification = async (
     return { code: 400, msg: "Invalid request" };
   } else {
     try {
-      if (user.role === "admin" || user.role === "teamLead") {
+      if (await canChangeNote(user, notificationId)) {
         const note = await NotificationModel.findByIdAndUpdate(notificationId, {
           messages: messages,
         });
@@ -107,7 +122,7 @@ export const deleteNotification = async (
     return { code: 400, msg: "Invalid request" };
   } else {
     try {
-      if (user.role === "admin" || user.role === "teamLead") {
+      if (await canChangeNote(user, notificationId)) {
         await NotificationModel.findByIdAndDelete(notificationId);
 
         return { code: 200 };

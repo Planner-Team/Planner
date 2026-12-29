@@ -33,6 +33,7 @@ import {
 } from 'react-icons/bs';
 import PlannerLearning from '../../PlannerLearning/PlannerLearning';
 import Photo from '../../../utils/Photo';
+import { saveUserToken } from '../../../utils/session';
 import { getAssignView } from '../../../utils/viewStorage';
 import { getTourForPath, startTour } from '../../Tour/tourDefinitions';
 
@@ -193,7 +194,7 @@ const Sidebar: FunctionComponent<SidebarProps> = ({
 
     try {
       const { user, token } = userData;
-      document.cookie = `user-token=${token}; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+      saveUserToken(token);
       // Swap axios' Bearer token at the same instant — components firing
       // requests during the switch render still used the previous role's
       // token, which is how a role switch could produce 401/403 responses.

@@ -3,6 +3,7 @@ import axios from 'axios';
 import ToDo from './Todo/ToDo';
 import { Empty } from 'antd';
 import { navigateTo } from '../../utils/navigate';
+import { saveUserToken } from '../../utils/session';
 import LogoCard from './LogoCard/LogoCard';
 import { useAppState } from '../../state/appState';
 import { observer } from 'mobx-react';
@@ -59,7 +60,7 @@ const ElectronPage = observer(() => {
       const role = await getRole();
       if (role) {
         setName(role[0].user.name);
-        document.cookie = `user-token=${role[0].token}; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+        saveUserToken(role[0].token);
       }
     };
     const getToken = async () => {

@@ -1,7 +1,7 @@
 import express from "express";
 import AuthenticatedRequest from "../types/types";
 
-import { verify } from "../middlewares/get-user";
+import { verify, verifyWithVisitors } from "../middlewares/get-user";
 import {
   createRequest,
   deleteRequest,
@@ -12,15 +12,16 @@ import {
 
 export const registerRouter = express.Router();
 
-registerRouter.get("/get/:username", async (req, res) => {
-  const status = await getRequestByUsername(req.params.username);
+registerRouter.get("/get/:username", verifyWithVisitors, async (req: AuthenticatedRequest, res) => {
+  const status = await getRequestByUsername(req.params.username, req.user);
   if (status?.code === 200) {
     return res.status(200).json({ allRequests: status.allRequests });
   }
   res.status(status?.code).json({ msg: status.msg });
 });
-registerRouter.get("/getAll/:role", async (req, res) => {
-  const status = await getAllRequestByUsername(req.params.role);
+// The role in the address is ignored. The client still sends it.
+registerRouter.get("/getAll/:role", verify, async (req: AuthenticatedRequest, res) => {
+  const status = await getAllRequestByUsername(req.user);
   if (status?.code === 200) {
     return res.status(200).json({ allRequests: status.allRequests });
   }
@@ -28,9 +29,9 @@ registerRouter.get("/getAll/:role", async (req, res) => {
 });
 registerRouter.post(
   "/create",
-
+  verifyWithVisitors,
   async (req: AuthenticatedRequest, res) => {
-    const status = await createRequest(req.body.request);
+    const status = await createRequest(req.body.request, req.user);
     if (status?.code === 200) {
       return res.status(200).json({ request: status.request });
     }
@@ -52,7 +53,7 @@ registerRouter.put(
 
 registerRouter.delete(
   "/delete",
-  verify,
+  verifyWithVisitors,
   async (req: AuthenticatedRequest, res) => {
     const status = await deleteRequest(req.body.request, req.user);
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import noImgFound from '../media/bear_background.jpg';
+import { readUserToken } from './session';
 
 interface PhotoProps {
   username: string;
@@ -46,6 +47,7 @@ const Photo: React.FC<PhotoProps> = ({
           const response = await fetch(url, {
             signal: controller.signal,
             method: 'GET',
+            headers: { Authorization: `Bearer ${readUserToken()}` },
           });
 
           clearTimeout(timeoutId);

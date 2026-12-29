@@ -3,6 +3,8 @@ import {
   VacationRequest,
   vacationRequestModel,
 } from "../models/vacationRequest";
+import { managesTeams, toId } from "../utils/permissions";
+import { getPersonaIds } from "../services/users.service";
 
 export const createVacation = async (
   reqBody: VacationRequest,
@@ -169,7 +171,12 @@ export const updateVacation = async (
       };
     }
 
-    const isAuthorized = reqUser.role === "teamLead" || reqUser.role === "departmentLead";
+    // A lead decides only for their own team, and never on their own request
+    const personaIds = await getPersonaIds(reqUser);
+    const isAuthorized =
+      (reqUser.role === "teamLead" || reqUser.role === "departmentLead") &&
+      managesTeams(reqUser, [vacation.teamId]) &&
+      !personaIds.has(toId(vacation.requestedBy));
 
     if (!isAuthorized) {
       return {

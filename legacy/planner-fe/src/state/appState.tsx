@@ -74,6 +74,7 @@ import {
   startOfMonth,
   startOfWeek,
 } from 'date-fns';
+import { saveUserToken } from '../utils/session';
 import getUserDataForTeam from '../utils/archiveState';
 import {
   DEFAULT_HOME_VIEW,
@@ -293,18 +294,23 @@ export class AppState {
 
     this.allRolesUsers = role; // array of tokens
 
-    if (savedUserData && role) {
+    // No users: the request failed, and getRole already moved to another page
+    if (!role?.length) return;
+
+    if (savedUserData) {
       const userData = JSON.parse(savedUserData);
-      const currectRole = role.find((element) => {
+      const savedRole = role.find((element) => {
         return (
           element.user._id === userData.id &&
           element.user.role === userData.role
         );
       });
-      document.cookie = `user-token=${currectRole.token}; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+      // The saved role may have been changed or removed since
+      const currectRole = savedRole ?? role[0];
+      saveUserToken(currectRole.token);
       this.userInfo = currectRole.user;
     } else {
-      document.cookie = `user-token=${role[0].token}; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+      saveUserToken(role[0].token);
       this.userInfo = role[0].user;
     }
   }

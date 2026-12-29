@@ -2,6 +2,23 @@ import mongoose from "mongoose";
 import { Shift, ShiftModel } from "../models/shift";
 import { SlotModel } from "../models/slot";
 import ExcelJS, { Row } from "exceljs";
+import {
+  canEditTeamRecord,
+  canViewTeams,
+  isAdmin,
+  isManager,
+  ownsEveryTeam,
+} from "../utils/permissions";
+
+/** True when the user may save these changes to the stored shift. */
+const mayEditStoredShift = async (
+  shiftId: unknown,
+  userAuth: Express.User,
+  nextTeams?: Shift["team"]
+) => {
+  const stored = await ShiftModel.findById(shiftId, { team: 1 }).lean();
+  return stored !== null && canEditTeamRecord(userAuth, stored.team, nextTeams);
+};
 
 export const createShift = async (
   shiftDto: Shift,
@@ -15,12 +32,8 @@ export const createShift = async (
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request, missing userAuth" };
     } else if (
-      userAuth.role == "admin" ||
-      ((userAuth.role === "departmentLead" ||
-        userAuth.role === "teamLead" || userAuth.role === 'departmentHead') &&
-        userAuth.teamViewPermissions.includes(
-          shiftDto.team[0] ?? mongoose.Types.ObjectId.createFromHexString("ok")
-        ))
+      isAdmin(userAuth) ||
+      (isManager(userAuth) && ownsEveryTeam(userAuth, shiftDto.team))
     ) {
       if (
         userAuth.role === "departmentLead" &&
@@ -76,8 +89,8 @@ export const getAllShiftsForTable = async (
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
     } else if (
-      userAuth.role == "admin" ||
-      userAuth.teamViewPermissions.includes(teams[0])
+      Array.isArray(teams) &&
+      teams.every((team) => canViewTeams(userAuth, [team]))
     ) {
       const shiftsForTeam = await Promise.all(
         teams.map(async (team: mongoose.Types.ObjectId) => {
@@ -135,17 +148,9 @@ export const updateShift = async (
     if (Object.keys(shiftDto).length === 0) {
       return { code: 400, msg: "Invalid request, missing team" };
     }
-    const teamId = typeof shiftDto.team[0] === 'string'
-      ? shiftDto.team[0]
-      : shiftDto.team[0]?._id
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
-    } else if (
-      userAuth.role == "admin" ||
-      ((userAuth.role === "departmentLead" ||
-        userAuth.role === "teamLead" || userAuth.role === 'departmentHead') &&
-        userAuth.teamViewPermissions.includes(teamId))
-    ) {
+    } else if (await mayEditStoredShift(shiftId, userAuth, shiftDto.team)) {
       //לשנות כי זה לא טוב
       if (!shiftDto.archives) {
         let allDocuments = await ShiftModel.find({
@@ -242,11 +247,14 @@ export const updateShiftPrioritization = async (
     }
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
-    } else if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "teamLead" || userAuth.role === 'departmentHead'
-    ) {
+    }
+    // Check the whole list first, so a refused request changes nothing
+    const permissions = await Promise.all(
+      shiftsDto.map((shift) =>
+        mayEditStoredShift(shift._id, userAuth, shift.team)
+      )
+    );
+    if (permissions.every(Boolean)) {
       const promises = shiftsDto.map(async (shift) => {
         const updatedShift = await ShiftModel.findByIdAndUpdate(
           shift._id,
@@ -285,9 +293,8 @@ export const updateDailyTasks = async (
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
     } else if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "teamLead"
+      userAuth.role !== "departmentHead" &&
+      (await mayEditStoredShift(shiftId, userAuth))
     ) {
       const updatedShift = await ShiftModel.updateOne(
         { _id: shiftId },
@@ -352,11 +359,7 @@ export const updateSlotByTask = async (
     }
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
-    } else if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "teamLead" || userAuth.role === 'departmentHead'
-    ) {
+    } else if (await mayEditStoredShift(shiftId, userAuth)) {
       const currentDate = new Date();
       const slots = await SlotModel.find({
         shift: shiftId,

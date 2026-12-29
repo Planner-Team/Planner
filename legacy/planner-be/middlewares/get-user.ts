@@ -1,47 +1,45 @@
-import { Request, Response, NextFunction } from "express";
-import dotenv from "dotenv";
-dotenv.config();
-import jwt, { TokenExpiredError } from "jsonwebtoken";
+import { Response, NextFunction } from "express";
+import { JsonWebTokenError } from "jsonwebtoken";
 import AuthenticatedRequest from "../types/types";
+import { loadUserFromToken } from "../services/auth.service";
 
+/** Tells the client to sign in again. Other 401 answers do not carry this code. */
+const requireLogin = (res: Response) =>
+  res
+    .status(401)
+    .json({ code: "AUTH_REQUIRED", message: "Authentication required" });
+
+/** Identifies the user, including a visitor whose join request is not approved yet. */
+export async function verifyWithVisitors(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+) {
+  const [scheme, token] = (req.headers.authorization ?? "").split(" ");
+  if (scheme !== "Bearer" || !token) return requireLogin(res);
+
+  try {
+    const user = await loadUserFromToken(token);
+    if (!user) return requireLogin(res);
+    req.user = user;
+  } catch (err) {
+    // Expired tokens are a kind of JsonWebTokenError. Never log the token itself.
+    if (err instanceof JsonWebTokenError) return requireLogin(res);
+    console.error("Failed to load the signed-in user", err);
+    return res.status(500).json({ message: "general error" });
+  }
+  next();
+}
+
+/** The default guard: a signed-in user who was already approved. */
 export function verify(
   req: AuthenticatedRequest,
   res: Response,
   next: NextFunction
 ) {
-  try {
-    let { authorization } = req.headers;
-
-    if (authorization === undefined || !authorization.startsWith("Bearer ")) {
-      return res
-        .status(401)
-        .end(JSON.stringify({ message: "Missing authorization header" }));
-    }
-
-    const token = authorization.substring("Bearer ".length);
-
-    if (!token) {
-      return res
-        .status(401)
-        .send({ auth: false, message: "No token provided." });
-    }
-    let payload = jwt.verify(
-      token,
-      process.env.JWT_SECRET ?? ""
-    ) as Express.User;
-
-    if (!payload) {
+  return verifyWithVisitors(req, res, () => {
+    if (req.user?.role === "visitor")
       return res.status(403).json({ message: "Forbidden" });
-    }
-    req.user = payload;
-    
     next();
-  } catch (err) {
-    console.error(err);
-    if (err instanceof TokenExpiredError)
-      return res.status(401).json({ message: "Token Expried", err });
-    return res
-      .status(403)
-      .json({ message: "Invalid token, user forbidden", err });
-  }
+  });
 }

@@ -8,7 +8,11 @@ import { Button, ConfigProvider, Input, Modal, Popover, Tooltip } from 'antd';
 import { Header } from 'antd/es/layout/layout';
 import { addWeeks, eachDayOfInterval, endOfWeek, startOfWeek } from 'date-fns';
 import React, { useState, useEffect } from 'react';
-import { getPlanning, getShiftssection } from '../../services/apiService';
+import {
+  getDirectoryMembers,
+  getPlanning,
+  getShiftssection,
+} from '../../services/apiService';
 import { useAppState } from '../../state/appState';
 import {
   Slot,
@@ -24,7 +28,6 @@ import AssignSectionShift from './AssignSectionShift/AssignSectionShift';
 import { getTeamSlots } from '../../services/apiService';
 // import managers from '../../utils/managers000.json';
 // import coordinators from '../../utils/coordinators.json';
-import axios from 'axios';
 import { useUsersStore } from '../../state/UsersStore';
 import handleGenerateDutiesExcel from '../../utils/excelDuties';
 
@@ -215,16 +218,9 @@ const DutyTable = observer(() => {
 
   useEffect(() => {
     const fetchmanagersIran = async () => {
-      const response = await axios.post(
-        `${process.env.REACT_APP_SERVER}/get-directory-members`,
-        {
-          team: 'managers',
-        },
-      );
-      console.log(response);
-
-      if (response.status === 200 && Array.isArray(response.data)) {
-        setmanagers(response.data);
+      const members = await getDirectoryMembers('managers');
+      if (Array.isArray(members)) {
+        setmanagers(members);
       }
     };
     fetchmanagersIran();
@@ -232,15 +228,9 @@ const DutyTable = observer(() => {
 
   useEffect(() => {
     const fetchIranSpecialist = async () => {
-      const response = await axios.post(
-        `${process.env.REACT_APP_SERVER}/get-directory-members`,
-        {
-          team: 'coordinators',
-        },
-      );
-      console.log(response);
-      if (response.status === 200 && Array.isArray(response.data)) {
-        setCoordinators(response.data);
+      const members = await getDirectoryMembers('coordinators');
+      if (Array.isArray(members)) {
+        setCoordinators(members);
       }
     };
     fetchIranSpecialist();

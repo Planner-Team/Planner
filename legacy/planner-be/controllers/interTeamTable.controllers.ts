@@ -1,6 +1,20 @@
 import mongoose, { ObjectId } from "mongoose";
 import { IInterTeamTable, InterTeamTableModel } from "../models/interTeamTable";
 import { TeamModel } from "../models/team";
+import { canEditTeamRecord, isAdmin, ownsEveryTeam } from "../utils/permissions";
+
+/** Inter-team tables are managed above the level of a single team. */
+const isTableManager = (user: Express.User) =>
+  isAdmin(user) ||
+  user.role === "departmentLead" ||
+  user.role === "departmentHead";
+
+/** Teams join a table only through someone who manages them, because it opens their schedule. */
+const canEditTable = (
+  user: Express.User,
+  storedTeams: mongoose.Types.ObjectId[],
+  nextTeams?: mongoose.Types.ObjectId[]
+) => isTableManager(user) && canEditTeamRecord(user, storedTeams, nextTeams);
 
 export const createTable = async (
   tableDto: IInterTeamTable,
@@ -13,9 +27,8 @@ export const createTable = async (
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request, missing userAuth" };
     } else if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "departmentHead"
+      isAdmin(userAuth) ||
+      (isTableManager(userAuth) && ownsEveryTeam(userAuth, tableDto.teams))
     ) {
       const table = new InterTeamTableModel(tableDto);
       const savedTable = await table.save();
@@ -43,14 +56,13 @@ export const updateTable = async (
     }
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request, missing userAuth" };
-    } else if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "departmentHead"
-    ) {
+    } else if (isTableManager(userAuth)) {
       const table = await InterTeamTableModel.findById(tableId);
       if (!table) {
         return { code: 404, msg: "Table not found" };
+      }
+      if (!canEditTable(userAuth, table.teams, tableDto.teams)) {
+        return { code: 403, msg: "Forbidden" };
       }
 
       if (tableDto.teams) {
@@ -85,16 +97,16 @@ export const deleteTable = async (
     }
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request, missing userAuth" };
-    } else if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "departmentHead"
-    ) {
-      const table = await InterTeamTableModel.findByIdAndDelete(tableId);
+    } else if (isTableManager(userAuth)) {
+      const table = await InterTeamTableModel.findById(tableId);
 
       if (!table) {
         return { code: 404, msg: "Table not found" };
       }
+      if (!canEditTable(userAuth, table.teams)) {
+        return { code: 403, msg: "Forbidden" };
+      }
+      await table.deleteOne();
 
       // Remove table reference from teams
       for (const teamId of table.teams) {

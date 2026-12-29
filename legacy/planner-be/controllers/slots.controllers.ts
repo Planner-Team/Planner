@@ -2,12 +2,25 @@ import mongoose, { Types } from "mongoose";
 import { changeToNextDay, changeToPastDay } from "../utils";
 import { Slot, SlotModel } from "../models/slot";
 import { GetAllSlotsFilters } from "../routes/slots.routes";
-import { Team } from "../models/team";
-import { Shift, ShiftModel } from "../models/shift";
+import { Shift } from "../models/shift";
 import { Server } from "socket.io";
 import { getSocketInstance } from "../socket";
-import { updateOrCreateSlot } from "../utils/vacation_auto_hagim";
+import {
+  updateOrCreateSlot,
+  updateVacationsByTeam,
+} from "../utils/vacation_auto_hagim";
 import { findInactiveonCallUser } from "../utils/onCallSlotGuard";
+import {
+  canAssignToShift,
+  isAdmin,
+  isOwnSectionShift,
+  managesTeams,
+  toId,
+} from "../utils/permissions";
+import { SLOT_USER_SELECT, toSlotUser } from "../utils/slotUsers";
+import { findShiftOfSlot, findShiftWithTeams } from "../services/slots.service";
+import { getVisibleTeamIds } from "../services/teams.service";
+import { getPersonaIds } from "../services/users.service";
 
 let io: Server | null = null;
 
@@ -27,19 +40,8 @@ export const createSlot = async (
   if (typeof userAuth == "undefined") {
     return { code: 400, msg: "Invalid request, missing userAuth" };
   }
-  const shift = await ShiftModel.findById(slotDto.shift).populate<{
-    team: Team[];
-  }>("team");
-  if (
-    userAuth.role == "admin" ||
-    userAuth.role === "departmentLead" ||
-    userAuth.role === "teamLead" ||
-    userAuth.role === "departmentHead" ||
-    ((userAuth.role === "taskAssigner" ||
-      (userAuth.role === "readonly" &&
-        shift?.team.some((team) => team.permitTaskAssign === true))) &&
-      shift?.type === "chore")
-  ) {
+  const shift = await findShiftWithTeams(slotDto.shift);
+  if (canAssignToShift(userAuth, shift)) {
     try {
       const inactiveonCall = await findInactiveonCallUser(
         (slotDto.users as unknown[]) ?? [],
@@ -61,7 +63,7 @@ export const createSlot = async (
 
       savedSlot = await savedSlot.populate([
         { path: "shift", populate: { path: "team" } },
-        "users",
+        { path: "users", select: SLOT_USER_SELECT },
         "departmentResponsible",
       ]);
       const json = savedSlot.toJSON();
@@ -89,19 +91,8 @@ export const shabetzSlot = async (
   if (typeof userAuth == "undefined") {
     return { code: 400, msg: "Invalid request, missing userAuth" };
   }
-  const shift = await ShiftModel.findById(slotDto.shift).populate<{
-    team: Team[];
-  }>("team");
-  if (
-    userAuth.role == "admin" ||
-    userAuth.role === "departmentLead" ||
-    userAuth.role === "teamLead" ||
-    userAuth.role === "departmentHead" ||
-    ((userAuth.role === "taskAssigner" ||
-      (userAuth.role === "readonly" &&
-        shift?.team.some((team) => team.permitTaskAssign === true))) &&
-      shift?.type === "chore")
-  ) {
+  const shift = await findShiftWithTeams(slotDto.shift);
+  if (canAssignToShift(userAuth, shift)) {
     try {
       const inactiveonCall = await findInactiveonCallUser(
         [slotDto.users[0]] as unknown[],
@@ -155,7 +146,7 @@ export const getAllSlots = async (
 
   // Timing: Validation des paramètres
   const validationTime = Date.now();
-  if (teamIds?.length === 0 && userAuth?.role !== "admin") {
+  if (!teamIds?.length && userAuth?.role !== "admin") {
     return { code: 400, msg: "Invalid request, missing teamId" };
   }
   if (typeof userAuth == "undefined") {
@@ -261,11 +252,23 @@ export const getAllSlots = async (
 
     const findDuration = Date.now() - findTime;
 
+    // The aggregation returns full user documents, so trim them here
+    allSlots = allSlots.map((slot) => ({
+      ...slot,
+      users: slot.users.map(toSlotUser),
+    }));
+
     // Timing: Filtrage des slots
     const filterTime = Date.now();
-    if (!(all && userAuth.role === "admin")) {
+    if (!(all && isAdmin(userAuth))) {
+      // Only requested teams that this user may see
+      const visibleTeams = isAdmin(userAuth)
+        ? new Set(teamIds)
+        : await getVisibleTeamIds(userAuth);
       allSlots = allSlots.filter((slot) =>
-        slot?.shift?.team.some((team) => teamIds.includes(team?._id.toString()))
+        slot?.shift?.team.some(
+          (team) => teamIds.includes(toId(team)) && visibleTeams.has(toId(team))
+        )
       );
     }
 
@@ -338,10 +341,20 @@ export const getSlots = async (
 
       let allSlots: SlotPopulated[] = (
         await SlotModel.find(filterObj)
-          .populate("users")
+          .populate("users", SLOT_USER_SELECT)
           .populate("departmentResponsible")
           .populate({ path: "shift", populate: { path: "team" } })
       ).map((i) => i.toJSON());
+
+      if (!isAdmin(userAuth)) {
+        // The user's teams, and the duties shared by their section (duty table)
+        const visibleTeams = await getVisibleTeamIds(userAuth);
+        allSlots = allSlots.filter(
+          (slot) =>
+            isOwnSectionShift(userAuth, slot.shift) ||
+            slot.shift?.team?.some((team) => visibleTeams.has(toId(team)))
+        );
+      }
 
       if (includeShiftTypes && includeShiftTypes.length > 0) {
         allSlots = allSlots.filter((slot) => {
@@ -385,16 +398,15 @@ export const updateSlot = async (
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
     }
-    const shift = await ShiftModel.findById(slot.shift).populate<{
-      team: Team[];
-    }>("team");
+    // Check the stored shift, and also the new one when the slot moves
+    const storedShift = await findShiftOfSlot(slotId);
+    const nextShift = slot.shift
+      ? await findShiftWithTeams(slot.shift)
+      : storedShift;
 
     if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "teamLead" ||
-      userAuth.role === "departmentHead" ||
-      ((userAuth.role === "taskAssigner" || (userAuth.role === "readonly" && shift?.team.some((team) => team.permitTaskAssign === true))) && shift?.type === "chore")
+      canAssignToShift(userAuth, storedShift) &&
+      canAssignToShift(userAuth, nextShift)
     ) {
       // When the update changes the users, validate them against the slot's
       // date (the new date if provided, otherwise the current slot's date)
@@ -419,7 +431,7 @@ export const updateSlot = async (
         await SlotModel.findByIdAndUpdate(slotId, slot, {
           new: true,
           runValidators: true,
-        }).populate("users")
+        }).populate("users", SLOT_USER_SELECT)
       )?.toJSON();
       // update with socket all user
       io = getSocketInstance();
@@ -452,6 +464,21 @@ export const updateElectronSlot = async (
     }
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
+    }
+    const storedSlot = await SlotModel.findOne({
+      "globalTasks._id": globalTaskId,
+    });
+    if (!storedSlot) {
+      return { code: 404, msg: "Task not found" };
+    }
+    // Only people assigned to the slot, or managers of its team
+    const personaIds = await getPersonaIds(userAuth);
+    const isAssigned = storedSlot.users.some((id) => personaIds.has(toId(id)));
+    if (!isAssigned) {
+      const shift = await findShiftWithTeams(storedSlot.shift);
+      if (!managesTeams(userAuth, shift?.team)) {
+        return { code: 403, msg: "Forbidden" };
+      }
     }
     const slot = await SlotModel.findOneAndUpdate(
       { "globalTasks._id": globalTaskId },
@@ -486,20 +513,8 @@ export const deleteSlot = async (
     if (typeof userAuth == "undefined") {
       return { code: 400, msg: "Invalid request" };
     }
-    const slot = await SlotModel.findById(slotId).exec();
-    const shift = await ShiftModel.findById(slot?.shift).populate<{
-      team: Team[];
-    }>("team");
-    if (
-      userAuth.role == "admin" ||
-      userAuth.role === "departmentLead" ||
-      userAuth.role === "teamLead" ||
-      userAuth.role === "departmentHead" ||
-      ((userAuth.role === "taskAssigner" ||
-        (userAuth.role === "readonly" &&
-          shift?.team.some((team) => team.permitTaskAssign === true))) &&
-        shift?.type === "chore")
-    ) {
+    const shift = await findShiftOfSlot(slotId);
+    if (canAssignToShift(userAuth, shift)) {
       const deletedSlot = await SlotModel.findByIdAndDelete(slotId);
 
       //To get the room and forcefully delete all users form the room so its will close automatically
@@ -527,4 +542,18 @@ export const deleteSlot = async (
   } catch (err) {
     return { code: 500, msg: err };
   }
+};
+
+/** Rebuilds the automatic vacations of a team. Only for managers of that team. */
+export const generateTeamVacations = async (
+  teamId: mongoose.Types.ObjectId,
+  userAuth: Express.User | undefined
+) => {
+  if (!teamId) {
+    return { code: 400, msg: "Invalid request, missing teamId" };
+  }
+  if (!managesTeams(userAuth, [teamId])) {
+    return { code: 403, msg: "Forbidden" };
+  }
+  return updateVacationsByTeam(teamId);
 };

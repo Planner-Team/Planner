@@ -13,10 +13,9 @@ import {
 } from "../controllers/users.controllers";
 export const userRouter = express.Router();
 import { domainAuth } from "../middlewares/user-auth";
-import passport from "../config/ssoStrategy";
+import passport, { requireSso, ssoStrategy } from "../config/ssoStrategy";
 import AuthenticatedRequest from "../types/types";
-import { verify } from "../middlewares/get-user";
-import { ssoStrategy } from "../config/ssoStrategy";
+import { verify, verifyWithVisitors } from "../middlewares/get-user";
 import {
   createUserValidation,
   ValidateNewUser,
@@ -32,7 +31,7 @@ import {
 dotenv.config();
 
 /*----- SSO AUTH -----*/
-userRouter.get("/login", (req: any, res, next) => {
+userRouter.get("/login", requireSso, (req: any, res, next) => {
   passport.authenticate("sso", {
     failureRedirect: "/login",
     additionalParams: { RelayState: req.headers.referer },
@@ -41,6 +40,7 @@ userRouter.get("/login", (req: any, res, next) => {
 
 userRouter.post(
   "/sso/callback",
+  requireSso,
   passport.authenticate("sso", {
     failureRedirect: "/login",
   }),
@@ -59,30 +59,31 @@ userRouter.post(
       const derivedUsername = uniqueId.split("@")[0];
       const usersData = await identifyUsername(derivedUsername);
 
-      if (Array.isArray(usersData) && usersData.length > 0) {
-        return res
-          .status(302)
-          .redirect(
-            `${process.env.FE_URL}/setCookie?users=${JSON.stringify(usersData)}`
-          );
-      } else {
-        return res
-          .status(302)
-          .redirect(`${process.env.FE_URL}/register/${derivedUsername}`);
+      if (usersData.length === 0) {
+        return res.status(500).send("Failed to identify user");
       }
+      // Only the token, and after "#": browsers do not send that part to any
+      // server, so it stays out of access logs and Referer headers
+      return res
+        .status(302)
+        .redirect(
+          `${process.env.FE_URL}/setCookie#token=${encodeURIComponent(
+            usersData[0].token
+          )}`
+        );
     } catch (error) {
       return res.status(500).send(error);
     }
   }
 );
 
-userRouter.get("/metadata.xml", (_req, res) => {
-  const metadata = ssoStrategy.generateServiceProviderMetadata(null, null);
+userRouter.get("/metadata.xml", requireSso, (_req, res) => {
+  const metadata = ssoStrategy!.generateServiceProviderMetadata(null, null);
   res.type("application/xml");
   return res.status(200).send(metadata);
 });
 
-userRouter.get("/verify", verify, async (req, res) => {
+userRouter.get("/verify", verifyWithVisitors, async (req, res) => {
   console.log(req.user?.username + ", " + new Date());
   try {
     const usersData = await identifyUsername(req.user?.username ?? "");
@@ -100,11 +101,15 @@ userRouter.get("/verify", verify, async (req, res) => {
 /*----- DOMAIN AUTH -----*/
 userRouter.get("/identify", domainAuth, async (req, res) => {
   try {
-    const usersData = await identifyUsername(req.domainUser?.username ?? "");
-    if (Array.isArray(usersData) && usersData.length > 0) {
+    // The NTLM middleware also continues after a failed login
+    if (!req.domainUser?.authenticated || !req.domainUser.username) {
+      return res.status(401).json({ message: "Domain login failed" });
+    }
+    const usersData = await identifyUsername(req.domainUser.username);
+    if (usersData.length > 0) {
       res.status(200).json({ users: usersData });
     } else {
-      res.status(404).json({ username: req.domainUser?.username });
+      res.status(500).json({ message: "Failed to identify user" });
     }
   } catch (err) {
     console.log(err);
@@ -199,11 +204,11 @@ userRouter.delete("/delete", verify, async (req: AuthenticatedRequest, res) => {
   } else res.status(status.code).json({ msg: status.msg });
 });
 
-userRouter.post("/on-call", onCallGuard, async (req, res) => {
+userRouter.post("/on-call", verify, onCallGuard, async (req, res) => {
   res.status(200).json("ok");
 });
 
-userRouter.get("/picture/:workerId", async (req, res) => {
+userRouter.get("/picture/:workerId", verify, async (req, res) => {
   const { workerId } = req.params;
   if (!workerId) {
     console.log("Missing workerId");

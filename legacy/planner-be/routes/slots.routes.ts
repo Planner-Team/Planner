@@ -8,11 +8,11 @@ import {
   updateSlot,
   updateElectronSlot,
   shabetzSlot,
+  generateTeamVacations,
 } from "../controllers/slots.controllers";
 import AuthenticatedRequest from "../types/types";
 import { verify } from "../middlewares/get-user";
 import { slotUsersToIds } from "../middlewares/slot-users";
-import { updateVacationsByTeam } from "../utils/vacation_auto_hagim";
 
 export const slotRouter = express.Router();
 
@@ -108,7 +108,7 @@ slotRouter.post(
   "/vacance-auto",
   [verify],
   async (req: AuthenticatedRequest, res) => {
-    const status = await updateVacationsByTeam(req.body.teamId);
+    const status = await generateTeamVacations(req.body.teamId, req.user);
     if (status.code !== 200) {
       res.status(status.code).json({ msg: status.msg, code: status.code });
     } else res.status(status.code).json({ msg: status.msg, code: status.code });

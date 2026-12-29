@@ -2,6 +2,7 @@ import { Types } from "mongoose";
 import { TeamModel } from "../models/team";
 import { SlotModel } from "../models/slot";
 import { ShiftModel } from "../models/shift";
+import { SLOT_USER_SELECT } from "./slotUsers";
 
 const generateTextVacationCollumn = (user: any) => {
   let type: string = "";
@@ -228,7 +229,7 @@ async function updateOrCreateSlot(
         existingSlot.users.push(userId);
         const slot = await existingSlot.save();
         if (returnSlot) {
-          return slot.populate(["shift", "users"])
+          return slot.populate(["shift", { path: "users", select: SLOT_USER_SELECT }])
         }
         console.log(
           `User ${userId} added to the slot in date: ${date.toDateString()}`
@@ -242,7 +243,7 @@ async function updateOrCreateSlot(
       });
       const slot = await newSlot.save();
       if (returnSlot) {
-        return slot.populate(["shift", "users"])
+        return slot.populate(["shift", { path: "users", select: SLOT_USER_SELECT }])
       }
       console.log(
         `New slot created at ${date.toDateString()} with user ${userId}`

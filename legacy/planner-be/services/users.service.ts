@@ -4,6 +4,19 @@ import { UserModel } from "../models/user";
 import { calculateVacationSlots } from "../utils";
 import request from "request";
 
+/**
+ * All user records of the same person, as strings. One worker has a record per
+ * role, and all of them share a username.
+ */
+export const getPersonaIds = async (
+  user: Express.User
+): Promise<Set<string>> => {
+  const ids = user.username
+    ? await UserModel.distinct("_id", { username: user.username })
+    : [];
+  return new Set([user._id.toString(), ...ids.map((id: any) => id.toString())]);
+};
+
 export const addUserAction = async (userDto: Express.User) => {
   try {
     const extraFields: any = await Api(userDto.username, userDto.name);
