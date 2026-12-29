@@ -1,0 +1,15 @@
+.container {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+  direction: rtl;
+  padding: 1vh 1vw 1vh 1vw;
+  box-sizing: border-box;
+  overflow: hidden;
+  min-width: 0;
+  --stats-gap: 1vw;
+  --stats-card-width: calc((100% - 4 * var(--stats-gap)) / 5);
+}

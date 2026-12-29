@@ -1,0 +1,156 @@
+.background{
+    background:url("../../media/LoginPageMedia/back.svg") 100% 100% ;
+
+    width: 50vw;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    height: 100vh;
+    }
+.general_container{
+    display: flex;
+}
+.login_background{
+    background:url("../../media/LoginPageMedia/Form_container.svg") 100% 100% ;
+    width: 50vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.text{
+    direction: rtl;
+    font-size:3em;
+    font-weight: bold;
+}
+.login_container{
+    height: 90%;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+}
+.field{
+    height: 4vh;
+    border-radius: 10px;    margin-bottom: -2vh;
+}
+.request_button{
+
+    width: 70%;
+    height: 5vh;
+    border-radius: 10px;
+    color: white;
+    background-color: rgb(171, 109, 215);
+}
+.submit_button{
+
+    width: 100%;
+    height: 4vh;
+    border-radius: 10px;
+    color: white;
+    background-color: rgb(171, 109, 215);
+}
+.background_container{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    height: 30vh;
+    row-gap:4vh;
+    margin-right: 13vw;
+}
+.Form-Item{
+margin-top: 1vh;
+    color: red;
+}
+.subTitle{
+    height: 3vh;
+    font-size: 1.8em;
+}
+
+.success{
+    width: 70%;
+    height: 5vh;
+    border-radius: 10px;
+    border:1px solid rgb(171, 109, 215);
+    box-shadow: 2px 2px rgb(171, 109, 215);
+}
+.request_card{
+    overflow: auto;
+    width:20vw;
+    scrollbar-width: none;
+    }
+.progress{
+    background-color:yellow ;
+    border-radius: 50%;
+    width: 1em;
+    height:1em;
+}
+
+.canceld{
+    background-color:red ;
+    border-radius: 50%;
+    width: 1em;
+    height:1em;
+}
+.confirm{
+    background-color:rgb(0, 255, 42) ;
+    border-radius: 50%;
+    width: 1em;
+    height:1em;
+}
+.requests_container{
+display: flex;
+
+gap: 1vw 1vh;
+justify-content: center;
+    direction: rtl;
+}
+.field{
+
+    line-height: 1vh;
+    word-break: keep-all;
+    line-break: strict;
+    white-space:nowrap;
+}
+.footer{
+  
+
+    display: flex;
+    justify-content:center;
+    align-items: center;
+
+}
+.contact_us_container{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    width: 9vw;
+    height: 3vh;
+    border-radius: 10px;
+    bottom: 5vh;
+    position: fixed;
+}
+.contact_us_container:hover{
+    background: white;
+    cursor: pointer;
+}
+.empty_container{
+    display: flex;
+    justify-content: center;
+}
+.cause_field{
+    line-height: 1vh;
+scrollbar-width: none;
+resize: none;
+height: 11vh;
+
+overflow-y: auto;
+
+}
+.cause_field::-webkit-scrollbar{
+display: none;
+
+
+}

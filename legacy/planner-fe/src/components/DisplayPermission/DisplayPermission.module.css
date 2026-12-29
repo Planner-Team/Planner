@@ -1,0 +1,173 @@
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: 100%;
+}
+
+.buttonContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #26bfbf;
+  border: 2px solid #26bfbf;
+  border-radius: 6px;
+  padding: 8px 12px;
+  gap: 10px;
+  width: 95%;
+  max-width: 280px;
+  min-width: 200px;
+  cursor: default;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.buttonText {
+    font-size: 1.2rem;
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+  color: #fff;
+  flex: 1;
+  text-align: center; 
+  padding-left: 24px;
+
+ }
+
+.eyeButton {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.eyeButton:hover {
+  transform: scale(1.1);
+}
+
+.dropdown {
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  max-width: 280px;
+  min-width: 200px;
+  background: white;
+  border: 2px solid #26bfbf;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  z-index: 1000;
+  margin-bottom: 8px;
+  animation: slideUp 0.3s ease;
+}
+
+.dropdownHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #333;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.dropdownContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+}
+
+.calendarRow {
+  width: 100%;
+  border: 2px solid #e3e7e7;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fafafa;
+}
+
+.calendarRow .ant-picker-calendar {
+  background: transparent;
+  padding: 0;
+}
+
+.calendarRow .ant-picker-panel {
+  width: 100%;
+  border: none;
+}
+
+.calendarRow .ant-picker-body {
+  padding: 0;
+}
+
+.calendarRow .ant-picker-content {
+  width: 100%;
+}
+
+.calendarRow .ant-picker-cell {
+  padding: 2px;
+}
+
+.calendarRow .ant-picker-cell-inner {
+  min-width: 24px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.calendarHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+
+.monthYear {
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.navButton {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #26bfbf;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.navButton:hover {
+  background-color: #26bfbf33;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,33 @@
+.wrap {
+  height: 30.5vh;
+  width: 72%;
+  border-radius: 10px;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-content: space-around;
+  flex-wrap: wrap;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.wrap::-webkit-scrollbar {
+  -webkit-appearance: none !important;
+  width: 9px !important;
+  overflow: scroll !important;
+}
+
+.wrap::-webkit-scrollbar-thumb {
+  background: rgb(199, 199, 199) !important;
+  border-radius: 20px !important;
+}
+
+.wrap::-webkit-scrollbar-thumb:hover {
+  background: rgb(107, 107, 107) !important;
+}
+
+.wrap::-webkit-scrollbar-track {
+  background: transparent !important;
+  background: rgb(249, 245, 255) !important;
+  border-radius: 10px !important;
+}

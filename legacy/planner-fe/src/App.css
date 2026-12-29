@@ -1,0 +1,204 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@font-face {
+  font-family: 'NotoSansHebrew-Variable';
+  src: url('../src/media/font/NotoSansHebrew-VariableFont_wdth\,wght.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+}
+
+body {
+  font-family: 'NotoSansHebrew-Variable';
+}
+:root{
+  --selected: #26bfbf;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --card-border: 1px solid #00000034;
+  --card-radius: 5px;
+  --background-color: #f0fbfb;
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --globalCard: #f0fbfb;
+  --homePageCard: transparent;
+  --card: white;
+  --sliderBorder:white;
+}
+
+input,
+textarea,
+select,
+button,
+.ant-input,
+.ant-input-number,
+.ant-picker,
+.ant-select-selector {
+  font-family: 'NotoSansHebrew-Variable';
+
+
+
+  
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+.dark {
+  --background-color: #1A2525 !important;
+  --sidebar-bg: #1A2525 !important;
+  --card-bg: #1A2525 !important;
+  --card-border: 1px solid #8e9092 !important;
+  --text-color: #e0e0e0 !important;
+  --selected: #26bfbf !important;
+  --globalCard: #4b6868;
+  --homePageCard: #599e9e;
+  --card: rgb(190, 189, 189);
+  --sliderBorder: rgb(219, 215, 215);
+}
+
+.dark .btn-element-color,
+.dark .btn-element-color * {
+  filter: brightness(1.2) saturate(1.3) !important;
+}
+
+.dark button:not(.btn-element-color):not(.no-dark-btn),
+.dark .ant-btn:not(.btn-element-color):not(.no-dark-btn) {
+  background-color: #2C3737 !important;
+  color: #ffffff !important;
+  border:2px solid #ffffff !important;
+
+}
+
+.dark button:not(.btn-element-color):not(.no-dark-btn):hover,
+.dark .ant-btn:not(.btn-element-color):not(.no-dark-btn):hover {
+  background-color: #3a4a4a !important;
+  color: #ffffff !important;
+  border-color: var(--selected) !important;
+}
+
+.dark button:not(.btn-element-color):not(.no-dark-btn):active,
+.dark .ant-btn:not(.btn-element-color):not(.no-dark-btn):active,
+.dark button:not(.btn-element-color):not(.no-dark-btn):focus,
+.dark .ant-btn:not(.btn-element-color):not(.no-dark-btn):focus {
+  background-color: #2C3737 !important;
+  color: var(--selected) !important;
+  border-color: var(--selected) !important;
+}
+
+
+.dark .ant-picker-dropdown .ant-picker-prev-icon::before,
+.dark .ant-picker-dropdown .ant-picker-next-icon::before,
+.dark .ant-picker-dropdown .ant-picker-super-prev-icon::before,
+.dark .ant-picker-dropdown .ant-picker-super-next-icon::before,
+.dark .ant-picker-dropdown .ant-picker-super-prev-icon::after,
+.dark .ant-picker-dropdown .ant-picker-super-next-icon::after {
+  border-block-width: 1px 0 !important;
+  border-inline-width: 1px 0 !important;
+  border-style: solid !important;
+  border-color: currentcolor !important;
+}
+
+.dark .ant-picker-dropdown .ant-picker-header button,
+.dark .ant-picker-dropdown .ant-picker-header button:hover,
+.dark .ant-picker-dropdown .ant-picker-header button:focus,
+.dark .ant-picker-dropdown .ant-picker-header button:active {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #e0e0e0 !important;
+}
+
+.dark .containerColor {
+  background-color: #326366 !important;
+}
+
+.dark button.scale-value-dot {
+  border: 3px solid white !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

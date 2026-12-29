@@ -1,0 +1,14 @@
+.Xbtn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 5px;
+  border-radius: 50%;
+  cursor: pointer;
+  /* left: 0.5vw; */
+  color: #9d9d9d;
+}
+
+.Xbtn:hover {
+  color: gray;
+}

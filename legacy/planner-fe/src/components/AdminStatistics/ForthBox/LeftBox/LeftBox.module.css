@@ -1,0 +1,84 @@
+.wrap {
+  height: 23.5vh;
+  width: 27.5%;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+}
+
+.DP-div {
+  height: 4vh;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.datePickerClass {
+  margin-bottom: 2vh;
+}
+
+.date_picker > div > input {
+  cursor: pointer !important;
+}
+
+.cake-wrap {
+  display: flex;
+  height: 17vh;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.detailsClass {
+  display: flex;
+  align-items: end;
+  flex-direction: column;
+  font-weight: bolder;
+  /* margin-top: 1vh; */
+  height: 100%;
+  overflow-y: auto;
+  direction: ltr;
+}
+
+.detailsClass::-webkit-scrollbar {
+  -webkit-appearance: none !important;
+  width: 6px !important;
+  overflow: scroll !important;
+}
+
+.detailsClass::-webkit-scrollbar-thumb {
+  background: rgb(199, 199, 199) !important;
+  border-radius: 20px !important;
+}
+
+.detailsClass::-webkit-scrollbar-thumb:hover {
+  background: rgb(107, 107, 107) !important;
+}
+
+.detailsClass::-webkit-scrollbar-track {
+  background: transparent !important;
+  background: rgb(249, 245, 255) !important;
+  border-radius: 10px !important;
+}
+
+.liBulletClass {
+  margin-bottom: 7px;
+  padding: 0 0.7rem 0 0;
+}
+
+.liBulletClass::marker {
+  font-size: 1rem;
+}
+
+.cake {
+  height: 17vh;
+  width: 60%;
+}
+.pie {
+  max-width: none !important;
+  width: 12vw !important;
+  height: 21vh !important;
+  max-height: none !important;
+}

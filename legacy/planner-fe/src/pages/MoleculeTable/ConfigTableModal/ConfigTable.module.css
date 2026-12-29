@@ -1,0 +1,10 @@
+.modal {
+  direction: rtl;
+  top: 20vh;
+  width: 68vw !important;
+  height: 60vh;
+}
+.modal_title {
+  font-weight: bold;
+  font-size: 20px;
+}

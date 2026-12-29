@@ -1,0 +1,58 @@
+.requestRegister_container {
+  padding-top: 3vh;
+  display: flex;
+  justify-content: center;
+}
+.requests_list {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+}
+.empty_container {
+  display: flex;
+  height: 50vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.molecule-wrap {
+  width: 90vw;
+  height: 82.5vh;
+  background-color: white;
+  margin: 0 auto;
+  margin-top: 2vh;
+  border-radius: 10px;
+}
+
+.molecule-top {
+  margin-top: 2vh;
+  height: 10vh;
+  width: 26%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.molecule-form {
+  min-height: 25vh;
+  width: 31vw;
+  background-color: rgb(235, 240, 238);
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.molecule-headLine {
+  font-size: medium;
+  font-weight: 600;
+  margin-bottom: 0.2vh;
+  margin-top: 1vh;
+}
+
+.molecule-input {
+  min-height: 3vh;
+  width: 25vw;
+  display: flex;
+  flex-direction: row;
+}

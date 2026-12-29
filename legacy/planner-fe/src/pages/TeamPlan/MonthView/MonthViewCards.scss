@@ -1,0 +1,130 @@
+.month-view-cards {
+  display: flex;
+  flex-direction: column;
+  height: 96%;
+  padding: 0 0 16px 0;
+  background-color: var(--background-color);
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.month-view-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+
+  .day-header {
+    text-align: center;
+    font-weight: bold;
+    color: #666;
+    span { font-size: 16px; }
+  }
+}
+
+.month-view-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  flex: 1;
+}
+
+.day-card {
+  background-color: white;
+  border-radius: var(--card-radius);
+  border: var(--card-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  height: 16.5vh;
+  cursor: default;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  &.has-slots {
+    cursor: pointer;
+  
+  }
+
+  &.other-month {
+    opacity: 0.5;
+    background-color: #e3e3e3;
+  }
+
+  &.today {
+    border: 2px solid var(--selected);
+    .day-number { color: var(--selected); font-weight: bold; }
+  }
+}
+
+.day-card-header {
+  padding: 0.5vh 0.7vw 0 0.7vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .day-number { font-size: 20px; font-weight: bold; color: #333; }
+}
+
+.day-card-events {
+  flex: 1;
+  padding: 4px 4px 8px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.day-card-event {
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+
+  &:hover { opacity: 0.9; transform: scale(1.02); }
+
+  .event-title {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+  }
+
+  .event-time { font-size: 10px; opacity: 0.8; flex-shrink: 0; }
+}
+
+// ============ SHIFTS MODAL ============
+.shifts-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.shift-card {
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    transform: translateX(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .shift-card-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
+  .shift-card-time { font-size: 14px; opacity: 0.9; }
+  .shift-card-type { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+}
+
+

@@ -1,0 +1,128 @@
+.App {
+  text-align: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+.background {
+  height: 100vh;
+  width: 100vw;
+  background-size: 100%;
+  overflow: hidden;
+}
+
+.content {
+  padding: 0px 24px 0px 24px;
+  margin: 24px 16px;
+}
+
+/* .contentGrid {
+  /* display: grid; */
+  /* gap: 35px; */
+/* }  */
+
+.flexR {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.flexC {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 35vh;
+}
+
+.logo {
+  height: 9vh;
+  width: 19vw;
+}
+
+body {
+  font-family: 'NotoSansHebrew-Variable';
+}
+
+/* .contentGrid::-webkit-scrollbar {
+  height: 10px;
+  width: 8px;
+}
+
+.contentGrid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.contentGrid::-webkit-scrollbar-thumb {
+  background-color: #d5d6da;
+  border-radius: 6px;
+} */
+
+.side::-webkit-scrollbar {
+  display: none;
+}
+.side{
+  background-color: var(--sidebar-bg);
+  border: var(--card-border)
+}
+
+/* Faster, snappier width animation than antd's default `all 0.2s` generic ease */
+.side {
+  transition: width 0.15s cubic-bezier(0.2, 0, 0, 1),
+    min-width 0.15s cubic-bezier(0.2, 0, 0, 1),
+    max-width 0.15s cubic-bezier(0.2, 0, 0, 1),
+    flex-basis 0.15s cubic-bezier(0.2, 0, 0, 1),
+    padding 0.15s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* Keep the left sider's widgets at full width during the collapse animation so
+   they get clipped instead of squishing/reflowing every frame (major jank source) */
+.left > :global(.ant-layout-sider-children) {
+  min-width: calc(310px - 2.5vw);
+  transition: opacity 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* While collapsed, fade the widgets out so the 24px pull tab is clean —
+   antd only clips the children at the tab width, which would otherwise
+   show a 24px slice of the content */
+.left:global(.ant-layout-sider-collapsed)
+  > :global(.ant-layout-sider-children) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.leftToggle {
+  position: fixed;
+  /* Held at the vertical center of the tab / sider edge */
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: var(--card-border);
+  background-color: white;
+  color: rgb(89, 89, 89);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  cursor: pointer;
+  transition: left 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.2s ease;
+}
+.leftToggle svg {
+  font-size: 14px;
+}
+.leftToggle:hover {
+  color: var(--selected);
+}
+/* Expanded: button centered on the sider's inner edge (310px wide) */
+.leftToggleExpanded {
+  left: 299px;
+}
+/* Collapsed: button centered on the pull tab's outer edge (24px wide),
+   overhanging into the content just like the expanded state */
+.leftToggleCollapsed {
+  left: 13px;
+}

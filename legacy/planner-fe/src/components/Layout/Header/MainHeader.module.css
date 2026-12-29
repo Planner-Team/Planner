@@ -1,0 +1,128 @@
+.nobackground {
+  background: rgb(209 209 238 / 36%);
+  box-shadow: 0 7px 10px rgba(0, 0, 0, 0.2);
+}
+
+.left-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1vw;
+  height: 7vh;
+  width: 100vw;
+}
+.header {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.headerBtn {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.img {
+  border-radius: 50%;
+}
+
+.day:hover {
+  background: white !important;
+}
+
+.modal {
+  direction: rtl;
+  top: 35vh;
+  width: 50vw !important;
+  height: 50vh !important;
+}
+.modalOfAdmin {
+  direction: rtl;
+  width: 100% !important;
+  height: 80vh !important;
+}
+
+.modal_title {
+  font-size: 28px;
+  width: 100%;
+}
+
+.modal_second_title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0px 0px 2rem;
+}
+
+.modal_contact_details {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  justify-content: start;
+}
+
+.modal_first_contact_details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-inline: 4rem;
+  gap: 5px;
+}
+
+.modal_second_contact_details_title,
+.modal_first_contact_details_title {
+  font-weight: 630;
+}
+.separator {
+  margin: 0px;
+  flex-shrink: 0;
+  border-width: 0px 0px 0px thin;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.12);
+  height: 8vh;
+}
+.second_separator {
+  margin: 0px;
+  flex-shrink: 0;
+  border-width: 0px 0px 0px thin;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.12);
+  height: 1vh;
+}
+.modal_first_contact_mailAndVoip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+.mail_container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.mail {
+  margin-right: 10px;
+  color: rgb(38, 148, 90);
+  font-weight: bold;
+  text-decoration: none;
+}
+.titleContainer {
+  width: 61vw;
+  display: flex;
+  justify-content: center;
+}
+.title {
+  font-size: 25px;
+}
+.deleteTeam {
+  position: absolute;
+  bottom: 0vh;
+  right: 2vw;
+}
+.selectTeam {
+  position: absolute;
+  left: 8vw;
+  top: 1vh;
+}

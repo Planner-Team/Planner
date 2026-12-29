@@ -1,0 +1,174 @@
+.container {
+  display: flex;
+  align-items: center;
+  padding-left: 1vw;
+  background: var(--background-color);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  width: clamp(244px, 13.5vw, 281px);
+  height: 5.5vh;
+  overflow: hidden;
+  margin-bottom: 1.4vh;
+  border-right: 4px solid var(--selected);
+}
+
+.clickable {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.clickable:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* without the margin-bottom */
+.bottomContainer {
+  display: flex;
+  align-items: center;
+  padding-left: 1vw;
+  background: var(--background-color);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  width: clamp(244px, 13.5vw, 281px);
+  height: 5.5vh;
+  overflow: hidden;
+  border-right: 4px solid var(--selected);
+}
+
+.countSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  padding: 1vh 1vw;        
+  flex: 1;                 
+}
+
+.count {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.icon {
+  font-size: 1.7vw;
+  margin-left: auto;
+  margin-right: 1vw;
+  flex-shrink: 0;
+}
+
+.time {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666;
+  margin-left: 4px;
+}
+
+.topRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.countdown {
+  font-weight: 700;
+  color: #caeeee;
+  font-size: 14;
+  direction: rtl;
+}
+.openTasksList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+  direction: rtl;
+}
+
+.openTaskRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  background: var(--background-color);
+}
+
+.openTaskClickable {
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.openTaskClickable:hover {
+  border-color: var(--selected);
+  box-shadow: 0 2px 6px rgba(38, 191, 191, 0.25);
+}
+
+.openTaskText {
+  font-size: 14px;
+  text-align: right;
+  word-break: break-word;
+}
+
+.openTaskDate {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--selected);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.openTasksEmpty {
+  padding: 24px;
+  text-align: center;
+  color: #888;
+}
+
+.upcomingModalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  direction: rtl;
+}
+
+.upcomingRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.upcomingLabel {
+  min-width: 70px;
+  font-weight: 600;
+  color: #666;
+}
+
+.upcomingValue {
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.upcomingCountdown {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--selected);
+  direction: rtl;
+}
+
+.pendingRequestsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+  direction: rtl;
+}

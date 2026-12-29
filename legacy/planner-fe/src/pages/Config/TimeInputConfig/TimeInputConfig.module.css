@@ -1,0 +1,32 @@
+.timeInputContainer {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  max-width: none;
+}
+
+.TimeInput {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 72px;
+  min-width: 72px;
+  max-width: none;
+  flex: 0 0 auto;
+}
+
+.timeInputContainer :global(.ant-picker) {
+  padding-inline: 6px;
+}
+
+.timePickerPopup {
+  direction: ltr;
+}
+
+.errorContainer {
+  padding: 4px;
+  border-radius: 8px;
+  background-color: #fff2f0;
+}

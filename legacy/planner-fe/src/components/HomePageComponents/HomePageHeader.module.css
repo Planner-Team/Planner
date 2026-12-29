@@ -1,0 +1,40 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 1vh 0 2vh 0 ;
+}
+
+.toggleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  background-color: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.button:hover:not(.selected) {
+  background-color: var(--background-color);
+}
+
+.selected {
+  background-color: var(--selected);
+  color: white;
+}
+
+span{
+    font-weight: 500;
+}

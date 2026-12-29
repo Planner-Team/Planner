@@ -1,0 +1,222 @@
+* {
+  font-family: 'NotoSansHebrew-Variable';
+}
+@import 'react-big-calendar/lib/sass/styles';
+.rbc-event {
+  border: none;
+  text-align: right;
+}
+.big-calendar {
+  height: 100%;
+  width: 76vw;
+  border-radius: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.very-big-calendar {
+  background-color: #f7faff;
+  height: 100%;
+  width: 133vw;
+  border-radius: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.calender-container {
+  background: white;
+  box-shadow:
+    0 4px 8px 0 rgba(0, 0, 0, 0.2),
+    0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  border-radius: 10px;
+}
+.day-calender {
+  // position: absolute;
+  display: block !important;
+  flex-direction: row-reverse;
+  background-color: #f7faff;
+  gap: 1vw;
+  height: 100%;
+  width: 75vw;
+  border-radius: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.rbc-header {
+  border-bottom: none;
+}
+.rbc-time-view .rbc-allday-cell {
+  height: auto;
+}
+.rbc-rtl .rbc-time-header-content {
+  border-right: none;
+}
+.rbc-time-content {
+  .rbc-rtl & > * + * > * {
+    border-left-width: 1px;
+    border-right: none;
+  }
+}
+
+.rbc-row-bg > div {
+  flex: 1;
+  border-left: 1px solid #ddd;
+}
+.rbc-time-content {
+  &::-webkit-scrollbar {
+    width: 17px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #e6eef8;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgb(200, 213, 231);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgb(154, 204, 245);
+  }
+}
+
+.rbc-timeslot-group {
+  min-height: 4.4vh;
+}
+
+.today {
+  font-size: 25px;
+}
+
+.tooltip {
+  width: 100%;
+  direction: rtl;
+  display: flex;
+  justify-content: center;
+}
+.rbc-row-segment .rbc-event-content {
+  width: 100%;
+}
+
+.event-dot {
+  position: relative;
+  display: flex !important;
+  display: inline-block;
+}
+.rbc-day-slot .rbc-event-content {
+  word-wrap: normal;
+}
+.rbc-time-header-cell-single-day {
+  display: flex;
+}
+
+.rbc-time-view .rbc-row {
+  min-height: auto;
+}
+
+.custom-day-class .rbc-time-view {
+  width: 75vw !important;
+}
+.openModalNotesButton {
+  width: 3vw;
+  height: 2vh;
+}
+
+.custom-day-class .rbc-today {
+  background-color: transparent;
+}
+
+.task-list {
+  width: 20vw;
+  background-color: white;
+  max-height: 100%;
+  overflow-y: auto;
+  margin-top: 0.5vh;
+  border-radius: 10px;
+}
+.task-list::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 12px;
+  overflow: scroll;
+}
+.task-list::-webkit-scrollbar-thumb {
+  background: rgb(182, 182, 182);
+  border-radius: 20px;
+}
+.task-list::-webkit-scrollbar-thumb:hover {
+  background: rgb(182, 182, 182);
+}
+.task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rbc-today {
+  background-color: transparent;
+  color: red;
+}
+.statsIconsContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: black;
+  gap: 1vw;
+}
+.statsIconsContainerTooltip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-cell {
+  padding: 0 1vw 0 1vw;
+  border-left: 1px black solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1vw;
+}
+.cell {
+  padding: 0 1vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1vw;
+}
+.dayContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  align-items: center;
+}
+
+.rbc-timeslot-group {
+  min-height: 32px !important;
+}
+
+.slick-list {
+  height: -webkit-fill-available;
+}
+.slick-dots {
+  bottom: 10px;
+}
+
+.slick-dots li button {
+  background: black !important;
+  width: 18px !important;
+  height: 8px !important;
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+.slick-dots li.slick-active button {
+  background: black !important;
+  opacity: 1;
+}
+
+.slick-prev,
+.slick-next {
+  color: black !important;
+  z-index: 10;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  color: black !important;
+  opacity: 1 !important;
+}

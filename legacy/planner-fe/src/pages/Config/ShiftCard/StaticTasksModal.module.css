@@ -1,0 +1,229 @@
+/* StaticTasksModal.module.css */
+
+.modal {
+  width: 35vw;
+  background: var(--background-color);
+  border-radius: 20px;
+  padding: 24px;
+  direction: rtl;
+  box-sizing: border-box;
+  font-family: 'Rubik', 'Heebo', sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.timeBadge {
+  background: rgba(255, 255, 255, 0.22);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.body {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: 20px;
+}
+
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dayButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  text-align: right;
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.dayButton:hover {
+  background: #f0f2f8;
+}
+
+.dayButtonActive {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.dayName {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.dayMeta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot {
+  color: var(--selected);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.mainContent {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.dayButtonDisabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.dayButtonDisabled:hover {
+  background: #e2e8f0;
+  transform: none;
+}
+.selectedDayHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #f0f2f8;
+}
+
+.selectedDayName {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.selectedDayDate {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #94a3b8;
+  direction: ltr;
+}
+
+.taskList {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  scrollbar-width: none;
+}
+
+.taskList::-webkit-scrollbar {
+  display: none;
+}
+
+.taskItem {
+  width: 100%;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: #94a3b8;
+  font-size: 1.05rem;
+}
+
+.addButtonWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.addTaskButton {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.addTaskButton:hover {
+  background: var(--selected);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+.addTaskButton:active {
+  transform: scale(0.95);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.saveButton {
+  height: 46px;
+  padding: 0 32px;
+  border: none;
+  border-radius: 14px;
+  color: var(--background-color) !important;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.saveButton:hover {
+  color: var(--selected) !important;
+  transform: translateY(-2px);
+}
+
+.saveButton:active {
+  transform: translateY(0);
+}

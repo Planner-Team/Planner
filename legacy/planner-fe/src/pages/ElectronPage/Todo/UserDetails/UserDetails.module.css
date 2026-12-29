@@ -1,0 +1,183 @@
+.container {
+  height: 100%;
+}
+.headerContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-content: space-evenly;
+}
+.userTaskInputContainer {
+  width: 100%;
+  max-height: 300px;
+  display: flex;
+  margin-top: 10px;
+}
+
+.userTaskInputCreateContainer {
+  width: 100%;
+  max-height: 300px;
+  justify-content: space-between;
+}
+.userTaskInput {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 10px;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.userDetailes {
+  display: flex;
+  align-items: center;
+}
+.deleteContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-content: center;
+  margin-left: 10px;
+  height: 100%;
+}
+.optionContainer {
+  border-radius: 5px;
+  max-height: 300px;
+  overflow: auto;
+}
+.input {
+  display: flex;
+  justify-content: center;
+  overflow-wrap: break-word;
+  margin-right: 15px;
+  max-height: 300px;
+  max-width: 250px;
+  word-break: break-all;
+}
+.buttonContainer {
+  position: relative;
+  bottom: 0px;
+  left: 0px;
+  justify-content: center;
+  margin-top: 10px;
+  margin-left: 10px;
+  padding: 10px;
+}
+.button {
+  width: 150px;
+  height: 45px;
+}
+.collapsContainer {
+  direction: rtl;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 33vh;
+  overflow-y: auto;
+  padding: 8px;
+}
+.collapsContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.collapsContainer::-webkit-scrollbar-track {
+  background: #faf9f9;
+}
+
+.cardScrollcollapsContainerShifts::-webkit-scrollbar-thumb {
+  background-color: #d5d6da;
+  border-radius: 6px;
+}
+
+.collapsContainer::-webkit-scrollbar {
+  width: 6px;
+}
+.headerTextContainer {
+  width: 100%;
+  height: 8vh;
+  background: rgb(255, 255, 255);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: rgb(255, 255, 254);
+}
+.headerText {
+  font-size: 15px;
+  font-weight: 500;
+  color: black;
+  margin-right: 20px;
+}
+.profileContainer {
+  width: 20%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 1vh;
+}
+.profileImage {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.iconContainer {
+  display: flex;
+  width: 20%;
+  justify-content: center;
+}
+.lineContainer {
+  width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.redLine {
+  height: 30px;
+  width: 3px;
+  background: rgb(249, 142, 142);
+}
+.addContainer {
+  width: 100%;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  direction: rtl;
+  height: 4vh;
+}
+.checkbox {
+  height: 2vh;
+  width: 2vw;
+}
+.namesContainer {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+}
+.presntUserContainer {
+  padding: 8px;
+}
+.noteContainer {
+  max-height: 8vh;
+  overflow: auto;
+  direction: rtl;
+  margin-bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.note {
+  width: 80%;
+}
+.noteContainer::-webkit-scrollbar {
+  width: 0;
+  background: transparent; /* make scrollbar transparent */
+}
+.input {
+  direction: rtl;
+
+  margin-top: 5px;
+}

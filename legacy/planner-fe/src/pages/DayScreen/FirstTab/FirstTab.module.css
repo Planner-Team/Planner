@@ -1,0 +1,86 @@
+.wrap {
+  height: 20vh;
+  width: 14vw;
+  border: 1px solid gainsboro;
+  border-radius: 10px;
+  margin-right: 1vw;
+  margin-top: 0.5vh;
+  margin-bottom: 1.5vh;
+  background-color: white;
+}
+
+.head {
+  height: 4vh;
+  background: rgb(233, 233, 233);
+  border-radius: 7px 7px 0 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.7vw;
+}
+
+.dots {
+  display: flex !important;
+}
+
+.dots > li {
+  height: 12px !important;
+}
+
+.dots > li > button {
+  height: 12px !important;
+  background-color: black !important;
+  opacity: 1;
+}
+
+.body {
+  height: 15vh;
+  overflow-y: auto;
+  direction: rtl;
+}
+
+.body::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  height: 5vh;
+  display: flex;
+  /* flex-direction: row-reverse; */
+  align-items: center;
+  /* margin-bottom: 10px; */
+}
+
+.color {
+  width: 0.3vw;
+  height: 90%;
+  margin-right: 0.5vw;
+  margin-left: 0.5vw;
+  border-radius: 10px;
+}
+
+.text {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  /* align-items: flex-end; */
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.header {
+  font-size: 0.65rem;
+}
+
+.data {
+  font-size: 0.75rem;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  direction: rtl;
+  /* flex-direction: row-reverse; */
+}
+
+.name {
+  margin-left: 0.2vw;
+}

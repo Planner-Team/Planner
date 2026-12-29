@@ -1,0 +1,358 @@
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+  max-width: 400px;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.header {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: right;
+  direction: rtl;
+}
+.orderBadge {
+  width: 24px;
+  height: 24px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 16px;
+  min-width: 36px;
+  text-align: center;
+}
+.starBtn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.starBtn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  transform: scale(1.15);
+}
+
+.starBtn:focus-visible {
+  outline: 2px solid var(--selected) !important;
+  outline-offset: 2px;
+}
+.body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6b7280;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+.info svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+}
+.time {
+  font-weight: 600;
+  font-size: large;
+  color: #1f2937;
+  font-variant-numeric: tabular-nums;
+}
+.staffingBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  background: #d5e9fb44;
+  border-radius: 20px;
+  color: #0e0e92;
+  margin-right: auto;
+}
+.teams {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.teamBadge {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  color: #6b7280;
+}
+.notes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  border-right: 3px solid var(--selected);
+  min-height: 40px;
+  background: var(--globalCard);
+  color: #000000;
+}
+.notes span {
+  line-height: 1.4;
+  word-break: break-word;
+}
+.footer {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+}
+.footerLeft,
+.footerRight {
+  display: flex;
+  gap: 6px;
+}
+.btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.btn img {
+  width: 14px;
+  height: 14px;
+}
+.editHeader {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.editHeaderContent {
+  flex: 1;
+  text-align: right;
+}
+.editTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.editSubtitle {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  display: block;
+  margin-top: 2px;
+}
+.shiftTypeIndicator {
+  font-size: 0.75rem;
+  color: #6b7280;
+  background-color: #f3f4f6;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.basicInfoRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.colorField {
+  flex-shrink: 0;
+}
+.titleField {
+  flex: 1;
+}
+.timeStaffingRow {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+}
+.timeField {
+  flex: 0 0 auto;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.staffingField {
+  flex: 0 1 80px;
+  min-width: 80px;
+  align-self: flex-end;
+  margin-right: auto; 
+  flex-direction: column;
+  gap: 4px;
+}
+.staffingInput {
+  width: 100%;
+  padding: 2px 5px;
+  font-size: 14px;
+  line-height: 1.5715;
+  color: rgba(0, 0, 0, 0.85);
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  transition: border-color 0.3s;
+  margin-right: 0%;
+}
+.staffingInput:hover {
+  border-color: var(--selected) !important;
+}
+.staffingInput:focus {
+  border-color: var(--selected) !important;
+  box-shadow: 0 0 0 2px rgba(38, 191, 191, 0.2) !important;
+  outline: none;
+}
+.staffingInput:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+.fullDayField {
+  flex: 0 0 auto;
+}
+.inputLabel {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+.editBody {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.editSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.editSectionWithLabel {
+  margin-top: 4px;
+}
+.editSectionTitle {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+.editRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.editField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 100px;
+}
+.editLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #374151;
+}
+.editSelect {
+  width: 100%;
+}
+.editFooter {
+  padding: 12px 14px;
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+}
+.editBtnSave,
+.editBtnCancel {
+  min-width: 100px;
+  margin-left: 0.5vw;
+}
+
+.errorInput input,
+.errorInput .ant-select-selector,
+.errorInput .ant-picker {
+  border-color: #ff4d4f !important;
+  background-color: #fff2f0 !important;
+} 
+@media (max-width: 640px) {
+  .body {
+    padding: 14px 16px;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footerLeft,
+  .footerRight {
+    justify-content: center;
+  }
+  .btn {
+    width: 100%;
+  }
+  .timeStaffingRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .timeField,
+  .staffingField {
+    width: 100%;
+    flex: 1;
+    margin-right: 0;
+  }
+}
+:global(.ant-popover-inner) {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+:global(.ant-popover-message-title) {
+  color: #1f2937;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+:global(.ant-popover-buttons) {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.card.isDragging {
+  opacity: 0.6;
+  transform: scale(1.02);
+}
