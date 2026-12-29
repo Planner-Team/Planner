@@ -1,5 +1,6 @@
 import { branchErrors, taskIdOf } from "./branches.mjs";
-import { changedFiles, git, gitConfig, pushBoard, withBoard } from "./git.mjs";
+import { changedFiles, git, gitConfig, hooksDir, pushBoard, withBoard } from "./git.mjs";
+import { mergedTaskBranch } from "./merged-pr.mjs";
 import { planFor } from "./plan.mjs";
 import { formatBoard, formatPlan } from "./print.mjs";
 import { loadTasks, loadTeam, saveTask, taskFile } from "./store.mjs";
@@ -24,7 +25,7 @@ function currentUser(team, name = gitConfig("planner.user")) {
 export function setup({ as }) {
   const who = currentUser(loadTeam(), as);
   git(["config", "planner.user", who]);
-  git(["config", "core.hooksPath", ".githooks"]);
+  git(["config", "core.hooksPath", hooksDir()]);
   return `✓ מוכן לעבודה: ${who}`;
 }
 
@@ -63,11 +64,15 @@ function tryTransition(action, id, who, team) {
   });
 }
 
+/** The task to change. `done` takes it only from the merged PR, never from an argument. */
+const targetTask = (action, id, branch) =>
+  action === "done" ? taskIdOf(mergedTaskBranch()) : id ?? (branch && taskIdOf(branch));
+
 /** Change a task's status. Git accepts one push at a time, so a lost race is checked again on the new state. */
 export const transition = (action) => ({ as, task: id, branch }) => {
   const team = loadTeam();
   const who = action === "done" ? null : currentUser(team, as);
-  const target = id ?? (branch && taskIdOf(branch));
+  const target = targetTask(action, id, branch);
   if (!/^T-\d{3,}$/.test(target ?? "")) throw new Error("חסר --task, לדוגמה --task T-002");
   for (let i = 0; i < MAX_ATTEMPTS; i++) {
     const saved = tryTransition(action, target, who, team);

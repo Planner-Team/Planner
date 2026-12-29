@@ -34,9 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - env:
-          BRANCH: ${{ github.head_ref }}
-        run: |
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          node scripts/board/cli.mjs done --branch "$BRANCH"
+          node scripts/board/cli.mjs done

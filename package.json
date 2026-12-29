@@ -7,6 +7,8 @@
   },
   "scripts": {
     "setup": "node scripts/board/cli.mjs setup",
+    "postsetup": "node scripts/skills/cli.mjs",
+    "skills": "node scripts/skills/cli.mjs",
     "today": "node scripts/board/cli.mjs today",
     "board": "node scripts/board/cli.mjs board",
     "take": "node scripts/board/cli.mjs take",

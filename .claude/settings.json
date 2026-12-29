@@ -19,5 +19,39 @@
       "Bash(git clean:*)",
       "Bash(gh pr merge:*)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      },
+      "autoUpdate": true
+    },
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      },
+      "autoUpdate": true
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "design@knowledge-work-plugins": true,
+    "engineering@knowledge-work-plugins": true,
+    "product-management@knowledge-work-plugins": true,
+    "data@knowledge-work-plugins": true,
+    "document-skills@anthropic-agent-skills": true,
+    "figma@claude-plugins-official": true,
+    "modern-web-guidance@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true
   }
 }

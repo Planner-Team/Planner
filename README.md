@@ -2,18 +2,8 @@
 
 ניהול כוח אדם ומשמרות, עם תצוגה מותאמת לכל רמה.
 
-## התחלה (פעם אחת)
-נדרש Node 22 ומעלה. אין תלויות להתקנה.
-
-```bash
-git clone https://github.com/ShalomKumer/Planner.git
-cd Planner
-npm run setup -- --as daniel
-```
-
-השמות: `shalom`, `chaim`, `daniel`, `uri`, `yitzhak`, `david`.
-
-אחר כך פותחים Claude Code בתיקייה וכותבים "מה אני עושה היום?".
+## התחלה
+מריצים פעם אחת את הפעולות שב[מדריך להרצה ראשונית](docs/SETUP.md). אחר כך פותחים Claude Code בתיקייה וכותבים "מה אני עושה היום?".
 
 - [איך עובדים](docs/WORKFLOW.md)
 - [תקנים מחייבים](docs/standards/)
