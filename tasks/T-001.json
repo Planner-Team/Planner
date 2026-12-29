@@ -3,7 +3,7 @@
   "title": "בירור מול האוניברסיטה: מה מותר להעביר מהמערכת הקיימת",
   "owner": "shalom",
   "reviewer": "chaim",
-  "status": "ready",
+  "status": "active",
   "dependsOn": [],
   "paths": [
     "docs/migration/**",
