@@ -3,7 +3,7 @@
   "title": "תיקוני אבטחה דחופים בשרת הקיים",
   "owner": "shalom",
   "reviewer": "chaim",
-  "status": "review",
+  "status": "done",
   "dependsOn": [],
   "paths": [
     "legacy/planner-be/**",
