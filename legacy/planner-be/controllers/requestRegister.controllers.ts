@@ -1,7 +1,24 @@
 import { RequestModal, RequestRegister } from "../models/requestRegister";
-import { UserModel } from "../models/user";
+import { isAdmin } from "../utils/permissions";
 
-export const createRequest = async (requestRegister: RequestRegister) => {
+/** Saves a join request. The username and the status never come from the client. */
+export const createRequest = async (
+  requestDto: RequestRegister,
+  userAuth: Express.User | undefined
+) => {
+  if (!requestDto || !userAuth) {
+    return { code: 400, msg: "Invalid request" };
+  }
+  const { fullname, workId, role, teamName, cause } = requestDto;
+  const requestRegister = {
+    fullname,
+    workId,
+    role,
+    teamName,
+    cause,
+    username: userAuth.username,
+    status: "progress" as const,
+  };
   const ExistRequest = await RequestModal.find({
     username: requestRegister.username,
   });
@@ -20,13 +37,16 @@ export const createRequest = async (requestRegister: RequestRegister) => {
   }
 };
 
-export const getRequestByUsername = async (userAuth: string) => {
+/** A user sees only their own join request. An admin sees anyone's. */
+export const getRequestByUsername = async (
+  username: string,
+  userAuth: Express.User | undefined
+) => {
   try {
-    const user = await UserModel.findOne({ username: userAuth });
-
-    const RequestOfUser = await RequestModal.findOne({
-      username: userAuth,
-    });
+    if (!isAdmin(userAuth) && userAuth?.username !== username) {
+      return { code: 403, msg: "Forbidden" };
+    }
+    const RequestOfUser = await RequestModal.findOne({ username });
 
     return { code: 200, allRequests: RequestOfUser };
   } catch (err) {
@@ -34,9 +54,11 @@ export const getRequestByUsername = async (userAuth: string) => {
     return { code: 503, msg: "general error" };
   }
 };
-export const getAllRequestByUsername = async (role: string) => {
+export const getAllRequestByUsername = async (
+  userAuth: Express.User | undefined
+) => {
   try {
-    if (role === "admin") {
+    if (isAdmin(userAuth)) {
       const allRequests = await RequestModal.find({});
 
       return { code: 200, allRequests: allRequests };
@@ -89,12 +111,11 @@ export const deleteRequest = async (
       return { code: 400, msg: "Invalid request" };
     }
 
-    if (
-      userAuth.role == "admin" ||
-      userAuth.role == "teamLead" ||
-      userAuth.role === "taskAssigner" ||
-      userAuth.role === "readonly"
-    ) {
+    const storedRequest = await RequestModal.findById(requestId);
+    if (!storedRequest) {
+      return { code: 404, msg: "Request not found" };
+    }
+    if (isAdmin(userAuth) || storedRequest.username === userAuth.username) {
       await RequestModal.findByIdAndDelete(requestId);
       return {
         code: 200,

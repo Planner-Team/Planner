@@ -24,6 +24,8 @@ import { departmentRouter } from "./routes/departments.routes";
 import { getUsersOfTeam } from "./controllers/users.controllers";
 import { getDirectoryMembers } from "./services/users.service";
 import { vacationRouter } from "./routes/vacation.routes";
+import { verify } from "./middlewares/get-user";
+import { rejectOperators } from "./middlewares/rejectOperators";
 
 const app = express();
 dotenv.config();
@@ -104,7 +106,7 @@ const server =
 initializeSocket(server);
 
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapiSpecification));
-app.use("/api", api);
+app.use("/api", rejectOperators, api);
 
 app.use("/media", express.static(path.join(__dirname, "media")));
 
@@ -132,7 +134,7 @@ api.get("/hello", (req, res) => {
   res.send("hello world");
 });
 
-api.post("/get-directory-members", async (req, res) => {
+api.post("/get-directory-members", verify, async (req, res) => {
   const team = req.body.team;
 
   try {

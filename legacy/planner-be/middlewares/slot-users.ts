@@ -6,6 +6,7 @@ import AuthenticatedRequest from "../types/types";
 import { UserModel } from "../models/user";
 import mongoose from "mongoose";
 import { Api } from "../services/users.service";
+import { isManager } from "../utils/permissions";
 
 export async function slotUsersToIds(
   req: AuthenticatedRequest,
@@ -38,7 +39,10 @@ export async function slotUsersToIds(
           // Use his ObjectID
           userObjectIds.push(existingUser._id);
         } else {
-          // Create new user
+          // Create new user. Only managers may add people this way.
+          if (!isManager(req.user)) {
+            return res.status(403).json({ message: "Forbidden" });
+          }
           const extraFields: any = await Api(user);
 
           const newUser = new UserModel({

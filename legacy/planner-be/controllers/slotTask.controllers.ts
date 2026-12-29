@@ -1,13 +1,33 @@
 import { ObjectId } from "mongoose";
 import mongoose from "mongoose";
 import { SlotModel } from "../models/slot";
-import { UserModel } from "../models/user";
 import { SlotTaskDocument, SlotTaskModel } from "../models/slotTask";
 import { GetAllSlotsTaskFilters } from "../routes/slotTask.routes";
-import { Team } from "../models/team";
 import { ShiftModel } from "../models/shift";
 import { Server } from "socket.io";
 import { getSocketInstance } from "../socket";
+import {
+  canAssignToShift,
+  isAdmin,
+  managesTeams,
+  toId,
+} from "../utils/permissions";
+import { SLOT_USER_SELECT } from "../utils/slotUsers";
+import { findManagedSlotIds, findShiftOfSlot } from "../services/slots.service";
+import { getPersonaIds } from "../services/users.service";
+
+/** Roles that write task lists: an admin, or the lead of the slot's own team. */
+const isTaskManagerRole = (user: Express.User | undefined) =>
+  isAdmin(user) || user?.role === "teamLead";
+
+/** True when the user writes the task lists of this slot's team. */
+const managesTasksOfSlot = async (
+  user: Express.User | undefined,
+  slotId: unknown,
+) =>
+  isAdmin(user) ||
+  (isTaskManagerRole(user) &&
+    managesTeams(user, (await findShiftOfSlot(slotId))?.team));
 
 let io: Server | null = null;
 
@@ -31,13 +51,18 @@ export const getSlotTaskById = async (
     const ids = toObjectIdArray(slotId);
     let slotTask: any = await SlotTaskModel.find({
       slotId: { $in: ids },
-    }).populate("taskByUser.user");
+    }).populate("taskByUser.user", SLOT_USER_SELECT);
     if (!slotTask || slotTask.length === 0)
       return { code: 200, slotTask: [] };
 
-    if (userAuth.role !== "admin" && userAuth.role !== "teamLead") {
+    if (!isAdmin(userAuth)) {
       const userId = userAuth._id.toString();
+      // A team lead sees everyone's tasks only in the teams they manage
+      const managedSlots = isTaskManagerRole(userAuth)
+        ? await findManagedSlotIds(ids, userAuth)
+        : new Set<string>();
       slotTask = slotTask.map((task: any) => {
+        if (managedSlots.has(toId(task.slotId))) return task;
         const plain = task.toObject ? task.toObject() : task;
         const filtered = plain.taskByUser.filter(
           (entry: any) =>
@@ -70,7 +95,7 @@ export const createSlotTask = async (
 ) => {
   io = getSocketInstance();
 
-  if (userAuth?.role !== "admin" && userAuth?.role !== "teamLead") {
+  if (!(await managesTasksOfSlot(userAuth, slotTaskDto.slotId))) {
     return { code: 403, msg: "Forbidden" };
   }
 
@@ -131,6 +156,7 @@ export const createSlotTask = async (
 
     const result = await SlotTaskModel.findById(saved._id).populate(
       "taskByUser.user",
+      SLOT_USER_SELECT,
     );
     io.to(result!.slotId.toString()).emit("slotUpdate", "refetch");
     return { code: 200, slotTask: result };
@@ -148,7 +174,6 @@ export const updateSlotTask = async (
   if (!userAuth) {
     return { code: 401, msg: "Unauthorized" };
   }
-  const isAdminOrLead = userAuth.role === "admin" || userAuth.role === "teamLead";
   const userId = userAuth._id.toString();
 
   try {
@@ -159,12 +184,15 @@ export const updateSlotTask = async (
       return { code: 404, msg: "Slot Task not found" };
     }
 
+    const isAdminOrLead = await managesTasksOfSlot(userAuth, existing.slotId);
     if (isAdminOrLead) {
+      // A task list never moves to another slot
+      const { slotId: _slotId, ...changes } = slotTaskDto;
       const updated = await SlotTaskModel.findByIdAndUpdate(
         slotTaskId,
-        slotTaskDto,
+        changes,
         { new: true },
-      ).populate("taskByUser.user");
+      ).populate("taskByUser.user", SLOT_USER_SELECT);
 
       if (updated) io.to(updated.slotId.toString()).emit("slotUpdate", "refetch");
       
@@ -176,13 +204,7 @@ export const updateSlotTask = async (
     // The same physical worker has one User record per role (persona), all
     // sharing a username. A task may belong to another persona than the one
     // currently authenticated, so allow any record with the same username.
-    const personaIds = new Set<string>([userId]);
-    if (userAuth.username) {
-      const ids = await UserModel.distinct("_id", {
-        username: userAuth.username,
-      });
-      ids.forEach((id: any) => personaIds.add(id.toString()));
-    }
+    const personaIds = await getPersonaIds(userAuth);
 
     const requestedEntries = (slotTaskDto.taskByUser ?? []).filter(
       (u: any) =>
@@ -234,7 +256,7 @@ export const updateSlotTask = async (
     existing.taskByUser = taskByUser as any;
     await existing.save();
 
-    const updated = await SlotTaskModel.findById(slotTaskId).populate("taskByUser.user");
+    const updated = await SlotTaskModel.findById(slotTaskId).populate("taskByUser.user", SLOT_USER_SELECT);
     if (updated) io.to(updated.slotId.toString()).emit("slotUpdate", "refetch");
       
 
@@ -293,21 +315,15 @@ export const getAllSlotTasksByRange = async (
       date: { $gte: start, $lte: end },
     })
       .sort({ slotId: 1, _id: 1 }) // oldest first → cache keeps the newest last
-      .populate("taskByUser.user")
+      .populate("taskByUser.user", SLOT_USER_SELECT)
       .lean();
 
     // Readonly users only see their own tasks
-    if (userAuth.role !== "admin" && userAuth.role !== "teamLead") {
+    if (!(isTaskManagerRole(userAuth) && managesTeams(userAuth, [filters.teamId]))) {
       // The same physical worker exists as one User record per role (persona),
       // all sharing one username. Tasks may be under any persona's _id, so
       // allow every user record that shares this username.
-      const personaIds = await UserModel.distinct("_id", {
-        username: userAuth.username,
-      });
-      const allowedIds = new Set<string>([
-        userAuth._id.toString(),
-        ...personaIds.map((id: any) => id.toString()),
-      ]);
+      const allowedIds = await getPersonaIds(userAuth);
       allSlots = allSlots
         .map((slotTask: any) => {
           const taskByUser = slotTask.taskByUser.filter(
@@ -341,21 +357,9 @@ export const deleteSlotTask = async (
   if (!slotTask) {
     return { code: 404, msg: "Slot Task not found" };
   }
-  const slot = await SlotModel.findById(slotTask.slotId).exec();
-  const shift = await ShiftModel.findById(slot?.shift).populate<{
-    team: Team[];
-  }>("team");
+  const shift = await findShiftOfSlot(slotTask.slotId);
 
-  if (
-    userAuth?.role == "admin" ||
-    userAuth?.role === "departmentLead" ||
-    userAuth?.role === "departmentHead" ||
-    userAuth?.role === "teamLead" ||
-    ((userAuth?.role === "taskAssigner" ||
-      (userAuth?.role === "readonly" &&
-        shift?.team.some((team) => team.permitTaskAssign === true))) &&
-      shift?.type === "chore")
-  ) {
+  if (canAssignToShift(userAuth, shift)) {
     try {
       const deleted = await SlotTaskModel.findByIdAndDelete(slotTaskId);
       if (!deleted) {
@@ -414,11 +418,11 @@ export const getAllSlotTasksByDay = async (
       date: { $gte: start, $lte: end },
     })
       .sort({ slotId: 1, _id: 1 }) // oldest first → cache keeps the newest last
-      .populate("taskByUser.user")
+      .populate("taskByUser.user", SLOT_USER_SELECT)
       .lean();
 
     // Regular users only see their own tasks
-    if (userAuth.role !== "admin" && userAuth.role !== "teamLead") {
+    if (!(isTaskManagerRole(userAuth) && managesTeams(userAuth, [teamId]))) {
       const userId = userAuth._id.toString();
 
       allSlots = allSlots
@@ -633,6 +637,24 @@ export const updateSlotTaskElectron = async (
   }
 
   try {
+    const stored = await SlotTaskModel.findOne({
+      "taskByUser.tasks._id": slotTaskId,
+    }).lean();
+    const taskOwner = stored?.taskByUser.find((entry) =>
+      entry.tasks.some((task) => toId(task._id) === String(slotTaskId)),
+    );
+    if (!stored || !taskOwner) {
+      return { code: 404, msg: "Slot Task not found" };
+    }
+    // Only the person the task belongs to, or whoever manages the task list
+    const personaIds = await getPersonaIds(userAuth);
+    if (
+      !personaIds.has(toId(taskOwner.user)) &&
+      !(await managesTasksOfSlot(userAuth, stored.slotId))
+    ) {
+      return { code: 403, msg: "Forbidden" };
+    }
+
     const slotTask = await SlotTaskModel.findOneAndUpdate(
       { "taskByUser.tasks._id": slotTaskId },
       { $set: { "taskByUser.$[].tasks.$[task].completed": check } },

@@ -1,4 +1,3 @@
-import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 dotenv.config();
 import mongoose from "mongoose";
@@ -29,6 +28,12 @@ import {
 import { getSlotTasksByUser } from "./slotTask.controllers";
 import { updateUsersFromHR } from "../utils/addDetailsFromHR";
 import { DepartmentModel } from "../models/departments";
+import { signUserToken } from "../services/auth.service";
+import {
+  canCreateUser,
+  limitUserUpdate,
+  userUpdateError,
+} from "../utils/userPermissions";
 import request from "request";
 import { s3Client } from "../config/s3Client";
 import {
@@ -50,13 +55,7 @@ export const identifyUsername = async (userName: string) => {
     const users = await UserModel.find({ username: userName });
     if (users.length > 0) {
       // Generate tokens for existing users
-      const tokens = users.map((user) => {
-        const token = jwt.sign(user.toObject(), process.env.JWT_SECRET ?? "", {
-          expiresIn: "365d",
-        });
-        return { token, user };
-      });
-      return tokens;
+      return users.map((user) => ({ token: signUserToken(user._id), user }));
     } else {
       // Create a new user if no users are found
       const newUser = new UserModel({
@@ -67,11 +66,7 @@ export const identifyUsername = async (userName: string) => {
       await newUser.save();
 
       // Generate token for new user
-      const token = jwt.sign(newUser.toObject(), process.env.JWT_SECRET ?? "", {
-        expiresIn: "365d",
-      });
-
-      return { token, user: newUser };
+      return [{ token: signUserToken(newUser._id), user: newUser }];
       // return { status: 404, msg: "Users not found" };
     }
   } catch (e) {
@@ -94,15 +89,7 @@ export const createUser = async (
     return { code: 400, msg: "Invalid request, missing userAuth" };
   }
   // Check if user has required permissions
-  else if (
-    userAuth.role == "admin" ||
-    ((userAuth.role === "departmentLead" ||
-      userAuth.role === "departmentHead" ||
-      userAuth.role === "teamLead") &&
-      userAuth.teamViewPermissions.some((item) =>
-        userDto.teamViewPermissions?.includes(item)
-      ))
-  ) {
+  else if (canCreateUser(userAuth, userDto)) {
     // Check if teamViewPermissions is not empty
     if (userDto.teamViewPermissions.length !== 0) {
       try {
@@ -409,7 +396,7 @@ export const getDepartmentUsers = async (
 export const updateUser = async (
   userId: string,
   currentTeam: string,
-  userDto: Express.User,
+  requestedUser: Express.User,
   userAuth: Express.User | undefined
 ) => {
   /**
@@ -418,13 +405,13 @@ export const updateUser = async (
    * and the userAuth object which contains information about the user making the request.
    */
 
-  // Check if the user data (userDto) is not undefined
-  if (userDto === undefined) {
+  // Check if the user data is not undefined
+  if (requestedUser === undefined) {
     return { code: 400, msg: "Invalid request, missing user" };
   }
 
-  // Check if the user data (userDto) is not empty
-  if (Object.keys(userDto).length === 0) {
+  // Check if the user data is not empty
+  if (Object.keys(requestedUser).length === 0) {
     return { code: 400, msg: "Invalid request, missing user" };
   }
 
@@ -437,7 +424,7 @@ export const updateUser = async (
   if (!mongoose.Types.ObjectId.isValid(userId)) {
     return {
       code: 400,
-      msg: `Invalid request invalid userID ${userId} ${userDto.username}`,
+      msg: `Invalid request invalid userID ${userId} ${requestedUser.username}`,
     };
   }
 
@@ -448,6 +435,19 @@ export const updateUser = async (
   if (!userToUpdate) {
     return { code: 404, msg: "User not found" };
   }
+
+  // Before anything is written: may this user be updated, and which fields?
+  const storedUser = userToUpdate.toObject();
+  const forbidden = userUpdateError(
+    userAuth,
+    storedUser,
+    requestedUser,
+    currentTeam
+  );
+  if (forbidden) {
+    return { code: 403, msg: forbidden };
+  }
+  const userDto = limitUserUpdate(userAuth, storedUser, requestedUser);
 
   /**
    * Check if the user is the only team leader in the team.
@@ -573,99 +573,82 @@ export const updateUser = async (
     return res;
   }
 
-  /**
-   * Check if the user making the request has the required permissions to update the user.
-   * If they do, we can proceed with updating the user.
-   */
-  if (
-    userAuth.role == "admin" ||
-    ((userAuth.role === "departmentLead" ||
-      userAuth.role === "departmentHead" ||
-      userAuth.role === "teamLead") &&
-      userAuth.teamViewPermissions.some((team) =>
-        userDto.archive.some((archivedTeam) => archivedTeam.team === team)
-      ))
-  ) {
-    try {
-      // Update the user's vacation slot
-      if (
-        userDto.isonCall ||
-        !userDto.active ||
-        userDto.archive.filter(
-          (arch) => arch.team.toString() === currentTeam
-        )[0].state
-      ) {
-        await updateVacationSlot(userToUpdate, userId);
-      }
+  try {
+    // Update the user's vacation slot
+    if (
+      userDto.isonCall ||
+      !userDto.active ||
+      userDto.archive.filter(
+        (arch) => arch.team.toString() === currentTeam
+      )[0].state
+    ) {
+      await updateVacationSlot(userToUpdate, userId);
+    }
 
-      // Check if the user is being restored from archive
-      if (
-        userToUpdate.archive.some(
-          (arch) => arch.team.toString() === currentTeam && arch.state === true
-        ) &&
-        userDto.archive.some(
-          (arch) => arch.team.toString() === currentTeam && arch.state === false
-        )
-      ) {
-        // Update the user's team permissions
-        userToUpdate.teamViewPermissions.push(
-          mongoose.Types.ObjectId.createFromHexString(currentTeam)
-        );
-        userDto.teamViewPermissions.push(
-          mongoose.Types.ObjectId.createFromHexString(currentTeam)
-        );
-      }
+    // Check if the user is being restored from archive
+    if (
+      userToUpdate.archive.some(
+        (arch) => arch.team.toString() === currentTeam && arch.state === true
+      ) &&
+      userDto.archive.some(
+        (arch) => arch.team.toString() === currentTeam && arch.state === false
+      )
+    ) {
+      // Update the user's team permissions
+      userToUpdate.teamViewPermissions.push(
+        mongoose.Types.ObjectId.createFromHexString(currentTeam)
+      );
+      userDto.teamViewPermissions.push(
+        mongoose.Types.ObjectId.createFromHexString(currentTeam)
+      );
+    }
 
-      // Check if all conditions are good to update the user
-      if (isAllTheConditionsGoodToUpdate(userToUpdate, userDto, currentTeam)) {
-        // Creating Absence Slots
-        await updateVacationSlot(userToUpdate, userId);
-        let vacationSlots = await calculateVacationSlots(userDto);
+    // Check if all conditions are good to update the user
+    if (isAllTheConditionsGoodToUpdate(userToUpdate, userDto, currentTeam)) {
+      // Creating Absence Slots
+      await updateVacationSlot(userToUpdate, userId);
+      let vacationSlots = await calculateVacationSlots(userDto);
 
-        for (const slot of vacationSlots) {
-          try {
-            await updateOneSlotAction(slot);
-          } catch (err) {
-            console.error(err);
-          }
+      for (const slot of vacationSlots) {
+        try {
+          await updateOneSlotAction(slot);
+        } catch (err) {
+          console.error(err);
         }
       }
-
-      // Update the user permissions and ensure there is no duplicates permissions
-      let uniqueTeamViewPermissions = Array.from(
-        new Set([
-          ...userToUpdate.teamViewPermissions.map((team) => team.toString()),
-          ...userDto.teamViewPermissions.map((team) => team.toString()),
-        ])
-      );
-
-      if (
-        userDto.archive.some(
-          (arch) => arch.team.toString() === currentTeam && arch.state === true
-        )
-      ) {
-        uniqueTeamViewPermissions = uniqueTeamViewPermissions.filter((team) => {
-          if (team !== currentTeam) {
-            return team;
-          }
-        });
-      }
-      // Update The User
-      return {
-        user: await UpdateOneUserWithoutSetAction(
-          userId,
-          userDto,
-          uniqueTeamViewPermissions
-        ),
-        code: 200,
-        msg: "User updated successfully",
-      };
-    } catch (err) {
-      return { code: 500, msg: err };
     }
-  } else {
-    // User does not have required permissions
-    return { code: 403, msg: "Forbidden" };
+
+    // Update the user permissions and ensure there is no duplicates permissions
+    let uniqueTeamViewPermissions = Array.from(
+      new Set([
+        ...userToUpdate.teamViewPermissions.map((team) => team.toString()),
+        ...userDto.teamViewPermissions.map((team) => team.toString()),
+      ])
+    );
+
+    if (
+      userDto.archive.some(
+        (arch) => arch.team.toString() === currentTeam && arch.state === true
+      )
+    ) {
+      uniqueTeamViewPermissions = uniqueTeamViewPermissions.filter((team) => {
+        if (team !== currentTeam) {
+          return team;
+        }
+      });
+    }
+    // Update The User
+    return {
+      user: await UpdateOneUserWithoutSetAction(
+        userId,
+        userDto,
+        uniqueTeamViewPermissions
+      ),
+      code: 200,
+      msg: "User updated successfully",
+    };
+  } catch (err) {
+    return { code: 500, msg: err };
   }
 };
 

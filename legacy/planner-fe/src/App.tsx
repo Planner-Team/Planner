@@ -137,6 +137,11 @@ const App = observer(() => {
   }, []);
 
   useEffect(() => {
+    // Waiting for approval: the only page open to them is the join request
+    if (appState.userInfo?.role === 'visitor') {
+      navigateTo(`/register/${appState.userInfo.username}`);
+      return;
+    }
     const userToken = document.cookie.match(/user-token=([^;]+)/);
 
     if (userToken) {
