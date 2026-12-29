@@ -1,5 +1,5 @@
-import style from '../loginPage.module.css';
-import picture from '../../../media/LoginPageMedia/pic.svg';
+import style from './loginPage.module.css';
+import picture from '../../media/LoginPageMedia/pic.svg';
 import { Button } from 'antd';
 type Props = { setStep: (value: number) => void };
 
