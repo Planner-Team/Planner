@@ -1,0 +1,26 @@
+{
+  "id": "T-012",
+  "title": "תיקוני אבטחה דחופים בשרת הקיים",
+  "owner": "shalom",
+  "reviewer": "chaim",
+  "status": "ready",
+  "dependsOn": [],
+  "paths": [
+    "legacy/planner-be/**",
+    "legacy/planner-fe/src/App.tsx",
+    "legacy/planner-fe/src/components/Layout/Sidebar/Sidebar.tsx",
+    "legacy/planner-fe/src/pages/Cookies/SetCookie.tsx",
+    "legacy/planner-fe/src/pages/DutyTable/DutyTable.tsx",
+    "legacy/planner-fe/src/pages/ElectronPage/ElectronPage.tsx",
+    "legacy/planner-fe/src/services/apiService.ts",
+    "legacy/planner-fe/src/state/appState.tsx",
+    "legacy/planner-fe/src/utils/Photo.tsx",
+    "legacy/planner-fe/src/utils/session.ts"
+  ],
+  "acceptance": [
+    "שבעת הממצאים הדחופים בשרת מדוח החולשות טופלו, ומה שנשאר פתוח כתוב ב-PR",
+    "הרשאות נבדקות בשרת מול הנתונים השמורים במסד",
+    "הלקוח ממשיך לעבוד מול השרת המתוקן",
+    "לא נוספה ספרייה"
+  ]
+}
