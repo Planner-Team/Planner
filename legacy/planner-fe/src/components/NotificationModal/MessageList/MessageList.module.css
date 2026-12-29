@@ -1,0 +1,8 @@
+.listContainer {
+  width: 100%;
+  overflow-y: auto;
+  height: auto;
+  max-height: 40vh;
+  padding-bottom: 15px;
+  padding-top: 15px;
+}

@@ -1,0 +1,116 @@
+/* ---------- selection mode (checkbox row) ---------- */
+.container {
+  display: flex;
+  direction: rtl;
+  padding: 0 7px;
+  cursor: pointer;
+  gap: 0.5vw;
+  height: 3vh;
+  align-items: center;
+}
+
+.container:hover {
+  color: var(--selected);
+}
+
+/* Row shown without its checkbox: the selection has no effect on this page,
+   so the row must not look interactive. */
+.containerStatic {
+  cursor: default;
+}
+
+.containerStatic:hover {
+  color: inherit;
+}
+
+.box {
+  text-align: left;
+  display: flex;
+  flex-direction: row;
+  width: -webkit-fill-available;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 7vw;
+  height: 2.5vh;
+}
+
+/* ---------- drag mode (assignment card) ---------- */
+.dragContainer {
+  display: flex;
+  direction: rtl;
+  width: 100%;
+  border-radius: 3px;
+  padding: 4px 18px;
+  background-color: white;
+  cursor: pointer;
+  align-items: center;
+  gap: 1vw;
+  box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.11);
+}
+
+.dragContainer:hover {
+  background-color: var(--background-color, #f0fbfb);
+  transition: background-color 0.2s ease;
+}
+
+.dragContainer:active {
+  background-color: #dfeff8;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+}
+
+.dragBox {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  min-width: 4vw;
+  gap: 0.5vw;
+}
+
+.dragBox .name {
+  width: 12vw;
+}
+
+.drag {
+  display: flex;
+  font-size: x-large;
+  color: gray;
+}
+
+.dragText {
+  font-size: 0.65rem;
+  color: gray;
+}
+
+/* ---------- shared ---------- */
+.name {
+  font-size: 14px;
+  text-align: right;
+}
+
+.userName {
+  font-size: 10px;
+  text-align: right;
+}
+
+.circleImage {
+  width: 1.5vw;
+  height: 1.5vw;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.circleImage img {
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}

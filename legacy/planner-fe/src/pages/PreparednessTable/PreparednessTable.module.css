@@ -1,0 +1,140 @@
+/* Same top indent the other framed pages use */
+.page-wrapper {
+  padding-top: 2.5vh;
+}
+
+.table-container {
+  background: hsl(0, 0%, 100%);
+  margin: 10px;
+  width: calc(100% - 20px);
+  max-height: calc(100vh - 30px);
+  overflow: auto;
+  border-radius: 8px;
+}
+
+/* Action row above the table card, no background behind the button */
+.toolbar {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 20px 4px;
+  padding: 6px 0;
+}
+
+.table-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #faf9f9;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background-color: rgb(223, 222, 222);
+  border-radius: 6px;
+}
+
+/* One shared grid template so header, shift rows and konan rows align exactly */
+.gridRow,
+.row-container {
+  display: grid;
+  grid-template-columns: minmax(120px, 15%) repeat(7, minmax(90px, 1fr));
+}
+
+.row-container {
+  width: 100%;
+  align-items: stretch;
+}
+.titleContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.days {
+  background-color: rgb(206, 204, 204);
+  text-align: center;
+  min-width: 0;
+  height: 8vh;
+  direction: rtl;
+  font-size: 1.2em;
+  border-right: 1px solid #b7b7b7;
+}
+
+.date-container {
+  height: 50%;
+  border-bottom: 1px solid #b7b7b7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.day-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50%;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+}
+.col-container {
+  width: 100%;
+  flex-direction: column;
+  height: 100%;
+}
+.slot-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  min-width: 0;
+  height: auto;
+  border-right: 1px solid #b7b7b7;
+  border-top: 1px solid #b7b7b7;
+  font-size: 15px;
+  color: black;
+  text-align: center;
+}
+
+.shift-box {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  border-top: 1px solid black;
+  gap: 0.5vw;
+}
+
+.moleculeBar {
+  border-top: 3px solid black;
+  background-color: rgb(206, 204, 204);
+  font-weight: bold;
+  padding: 2px 12px;
+}
+
+.konan-box {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  border-top: 1px solid black;
+  text-align: right;
+  gap: 0.3vw;
+  padding: 0 0.3vw;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 25px;
+}
+
+.user-from-team {
+  font-size: 15px;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}

@@ -1,0 +1,92 @@
+.rank-card {
+  height: 95%;
+  width: 15%;
+  border-radius: 10px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.line-rank {
+  width: 15vw;
+  height: 3.1vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  direction: ltr;
+}
+.samal {
+  width: 4vw;
+  height: 4vh;
+  background-image: url('../../../../media/icons/Samal.svg');
+  background-size: 5vw 4vh;
+  background-repeat: no-repeat;
+}
+.rabat {
+  width: 4vw;
+  height: 4vh;
+  background-image: url('../../../../media/icons/Rabat.svg');
+  background-size: 5vw 4vh;
+  background-repeat: no-repeat;
+}
+.katzin {
+  width: 3.5vw;
+  height: 2vh;
+  background-image: url('../../../../media/icons/Katzin.png');
+  background-size: 2vw 1.75vh;
+  background-repeat: no-repeat;
+  margin-right: -2.5vw;
+}
+.nagad {
+  width: 4vw;
+  height: 4vh;
+  background-image: url('../../../../media/icons/Nagad.svg');
+  background-size: 5vw 4vh;
+  background-repeat: no-repeat;
+}
+
+.notRecognized {
+  width: 4vw;
+  height: 4vh;
+  background-image: url('../../../../media/icons/confusion.svg');
+  background-size: 5vw 3vh;
+  background-repeat: no-repeat;
+  margin-top: 1vh;
+}
+
+.all {
+  width: 2vw;
+  height: 3vh;
+  background-image: url('../../../../media/icons/group.svg');
+  background-size: 2vw 4vh;
+  background-repeat: no-repeat;
+  margin-left: 2.2vw;
+}
+
+.count {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+.count-container {
+  display: flex;
+  align-items: center;
+}
+.count-image {
+  background-image: url('../../../../media/icons/PeopleIcon.svg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  width: 3vw;
+  height: 3vh;
+}
+.title {
+  width: 100%;
+  text-align: right;
+  margin-right: 2vw;
+  font-size: medium;
+  margin-top: 1.5vh;
+  font-weight: 800;
+}
+.tooltip {
+  text-align: left;
+}

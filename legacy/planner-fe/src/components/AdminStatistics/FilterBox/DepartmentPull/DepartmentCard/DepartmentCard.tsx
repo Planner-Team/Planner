@@ -151,8 +151,8 @@ const DepartmentCard = observer((props: DepartmentCardProps) => {
               props.department?.obj?.teams.find(
                 (team) =>
                   user.level &&
-                  !level3Values.includes(user.level) &&
-                  !level4Values.includes(user.level) &&
+                  !level3levels.includes(user.level) &&
+                  !level4levels.includes(user.level) &&
                   user.teamViewPermissions.includes(team._id),
               ),
           ).length,
@@ -167,7 +167,7 @@ const DepartmentCard = observer((props: DepartmentCardProps) => {
             props.department?.obj?.teams.find(
               (team) =>
                 user.level &&
-                level4Values.includes(user.level) &&
+                level4levels.includes(user.level) &&
                 user.teamViewPermissions.includes(team._id),
             ),
         ).length,
@@ -182,7 +182,7 @@ const DepartmentCard = observer((props: DepartmentCardProps) => {
             props.department?.obj?.teams.find(
               (team) =>
                 user.level &&
-                level3Values.includes(user.level) &&
+                level3levels.includes(user.level) &&
                 user.teamViewPermissions.includes(team._id),
             ),
         ).length,

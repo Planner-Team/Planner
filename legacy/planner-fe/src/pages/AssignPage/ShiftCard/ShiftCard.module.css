@@ -1,0 +1,149 @@
+.slot-container {
+  max-height: 14vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow: visible;
+  transition: box-shadow 0.2s ease;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.slot-container:has(.empty-shift) {
+  flex: 0 0 auto;
+}
+
+.slot-container:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.slot-container::-webkit-scrollbar {
+  display: none;
+}
+
+.slot-container.selected-slot {
+  outline: 3px solid var(--selected, #26bfbf);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 5px rgba(38, 191, 191, 0.22),
+    0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.slot-container.selected-slot .slot {
+  filter: brightness(1.05);
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.5vh 0.6vw;
+  padding-left: 34px;
+  flex-shrink: 0;
+  border-radius: 7px 7px 0 0;
+  cursor: pointer;
+}
+
+.shift-title {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.square-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.staffing-badge {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7em;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* צבעים לפי מצב האיוש */
+.staffing-under { color: #e5484d; }
+.staffing-exact { color: #1f9d55; }
+.staffing-over  { color: #3478f6; }
+
+/* ===== האיקס — עיגול לבן + טבעת אדומה, קטן ומכוונן ===== */
+.Xbtn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 17px;
+  height: 17px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  color: #d9534f;
+  border: 2px solid #d9534f;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.55em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.Xbtn:hover {
+  background-color: #fdecea;
+  color: #b33430;
+  transform: scale(1.1);
+}
+
+.user-of-shift {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 0.5vh 0.4vw;
+  padding: 0.6vh 0.4vw;
+  max-height: 18.5vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.user-of-shift::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+.empty-shift {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3vh;
+  font-size: 0.75em;
+  color: #9aa0a6;
+  line-height: 1.3;
+  padding: 0.4vh 0.2vw;
+}

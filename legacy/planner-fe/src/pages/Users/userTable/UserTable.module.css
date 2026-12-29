@@ -1,0 +1,158 @@
+.headerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.row {
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.row:hover > td {
+  background-color: #f8fafc;
+}
+
+tr.row > td {
+  padding: 10px 16px;
+}
+
+.textContainer {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nameInputWrapper {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  min-width: 0;
+}
+
+.text {
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.swich {
+  width: 6vw;
+  min-width: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.milDates {
+  max-height: 5vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dfdede #faf9f9;
+}
+
+.milDates::-webkit-scrollbar {
+  width: 8px;
+}
+
+.milDates::-webkit-scrollbar-track {
+  background: #faf9f9;
+  border-radius: 6px;
+}
+
+.milDates::-webkit-scrollbar-thumb {
+  background-color: #dfdede;
+  border-radius: 6px;
+}
+
+.editOptionContainer,
+.bakaraClass {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.menuItems {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+}
+
+.actionButton,
+.actionButtonDelete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: #fff;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.actionButton {
+  background-color: var(--selected, #26bfbf);
+  border-color: var(--selected, #26bfbf);
+}
+
+/* Keep selected color */
+.actionButton.selected,
+.actionButtonDelete.selected {
+  background-color: var(--selected, #26bfbf);
+  border-color: var(--selected, #26bfbf);
+}
+
+/* Hover/focus only when NOT selected */
+.actionButton:hover:not(.selected),
+.actionButton:focus:not(.selected) {
+  background-color: #1fb0b0;
+  border-color: #1fb0b0;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(38, 191, 191, 0.35);
+}
+
+.actionButtonDelete {
+  background-color: rgb(210, 98, 100);
+  border-color: rgb(210, 98, 100);
+}
+
+.actionButtonDelete:hover:not(.selected),
+.actionButtonDelete:focus:not(.selected) {
+  background-color: #c04a4d;
+  border-color: #c04a4d;
+  box-shadow: 0 2px 6px rgba(210, 98, 100, 0.35);
+}
+
+.actionButton svg,
+.actionButtonDelete svg {
+  color: #fff;
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}

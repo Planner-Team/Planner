@@ -1,0 +1,213 @@
+.collapsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.container {
+  /* margin-right: 4.5vw; */
+  height: 100%;
+  width: 100%;
+  border: 1px;
+  border-style: solid;
+  border-color: #d5d6da;
+  margin-bottom: 2vh;
+  border-radius: 5px;
+}
+.headerContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-content: space-evenly;
+}
+.userTaskInputContainer {
+  width: 100%;
+  max-height: 300px;
+  display: flex;
+  margin-top: 10px;
+}
+
+.userTaskInputCreateContainer {
+  width: 100%;
+  max-height: 300px;
+  justify-content: space-between;
+}
+.userTaskInput {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 10px;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.userDetailes {
+  display: flex;
+  align-items: center;
+}
+.deleteContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-content: center;
+  margin-left: 10px;
+  height: 100%;
+}
+.optionContainer {
+  border-radius: 5px;
+  max-height: 300px;
+  overflow: auto;
+}
+.input {
+  display: flex;
+  justify-content: center;
+  overflow-wrap: break-word;
+  margin-right: 15px;
+  max-height: 300px;
+  max-width: 250px;
+  word-break: break-all;
+}
+.buttonContainer {
+  position: relative;
+  bottom: 0px;
+  left: 0px;
+  justify-content: center;
+  margin-top: 10px;
+  margin-left: 10px;
+  padding: 10px;
+}
+.button {
+  width: 150px;
+  height: 45px;
+}
+.collapsContainer {
+  direction: rtl;
+  width: 96%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px;
+}
+
+.headerTextContainer {
+  width: 100%;
+  height: 5vh;
+  background: rgb(255, 255, 255);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: rgb(255, 255, 254);
+}
+.headerText {
+  font-size: 17px;
+  color: black;
+  margin-right: 20px;
+}
+.profileContainer {
+  width: 20%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.profileImage {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.iconContainer {
+  display: flex;
+  width: 20%;
+  justify-content: center;
+}
+.lineContainer {
+  width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.redLine {
+  height: 30px;
+  width: 3px;
+  background: rgb(249, 142, 142);
+}
+.addContainer {
+  width: 100%;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  direction: rtl;
+  height: 4vh;
+}
+.checkbox {
+  height: 2vh;
+  width: 2vw;
+}
+.namesContainer {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+}
+.presntUserContainer {
+  padding: 8px;
+}
+.noteContainer {
+  max-height: 10vh;
+  overflow: auto;
+  direction: rtl;
+  margin-bottom: 1vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.note {
+  margin-left: 2vw;
+  width: 70%;
+}
+.noteContainer::-webkit-scrollbar {
+  width: 0;
+  background: transparent; /* make scrollbar transparent */
+}
+.globalTasksContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.globalTasks {
+  width: 80%;
+  display: flex;
+  direction: rtl;
+  margin-bottom: 0.5vh;
+}
+.taskDetails {
+  display: flex;
+  align-items: center;
+}
+
+.userDetailes {
+  display: flex;
+  align-items: center;
+}
+.input {
+  direction: rtl;
+  margin-top: 5px;
+}
+
+.headerOfPanel {
+  margin-right: 5vw;
+  margin-left: 5vw;
+  font-size: 17px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2vh;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+}

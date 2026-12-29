@@ -1,0 +1,68 @@
+.shiftsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.shiftCard:hover {
+  transform: translateY(-3px); /* moves the list up by 4px */
+}
+.tasksmodal{
+  height: 70vh;
+  width: 30vw;
+  justify-content: center;
+    padding-bottom: 1vh;
+
+}
+.modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalTitle i {
+  font-size: 20px;
+}
+.shiftCard{
+  padding-bottom: 0.5rem;  
+  transition: transform 0.2s ease; /* smooth hover animation */
+
+}
+
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px;
+  color: #999;
+}
+
+.loading i {
+  font-size: 24px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  color: #999;
+}
+
+.emptyState i {
+  font-size: 48px;
+}

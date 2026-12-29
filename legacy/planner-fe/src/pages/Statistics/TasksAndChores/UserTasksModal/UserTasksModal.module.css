@@ -1,0 +1,132 @@
+.modalOverlay {
+  direction: rtl;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.userName {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.statusTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #555;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.cardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 4px;
+}
+
+.cardsList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cardsList::-webkit-scrollbar-track {
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.cardsList::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 8px;
+}
+
+.cardsList::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+.shiftCard {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.shiftHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  min-height: 42px;
+}
+
+.shiftTitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.shiftTime {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.tasksList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.taskRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #eee;
+  border-inline-start: 3px solid var(--selected); 
+  border-radius: 8px;
+  padding: 8px 12px;
+  background-color: #f2f9f8;
+}
+
+.taskName {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  word-break: break-word;
+}
+
+.statusBadge {
+  font-size: 11px;
+  font-weight: 700;
+  margin: 0;
+  padding: 2px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.completed {
+  color: black;
+  background-color: rgb(220, 252, 231);
+  border: 1px solid rgb(134, 239, 172);
+}
+
+.pending {
+  color: black;
+  background-color: rgb(254, 226, 226);
+  border: 1px solid rgb(252, 165, 165);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 24px;
+  color: #999;
+  font-size: 0.9rem;
+}

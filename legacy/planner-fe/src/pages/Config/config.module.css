@@ -1,0 +1,141 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0 3vw;
+  box-sizing: border-box;
+  padding-top: 2.5vh;
+}
+
+/* כל שורה – בסיס */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  flex-shrink: 0;
+
+}
+
+.leftGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+}
+
+.mainTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  background-color: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mainTab:hover:not(.selected) {
+  background-color: var(--background-color);
+}
+
+.mainTab.selected {
+  background-color: var(--selected);
+  color: white;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  background-color: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.button:hover:not(.selected) {
+  background-color: var(--background-color);
+}
+
+.selected {
+  background-color: var(--selected);
+  color: white;
+}
+
+.label {
+  font-weight: 500;
+  color: #374151;
+}
+
+.tabCount {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+.selected .tabCount {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.button.ant-btn {
+  background-color: white;
+  color: #374151;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: none;
+  height: auto;
+}
+
+.button.ant-btn:hover {
+  background-color: var(--background-color) !important;
+  color: #374151 !important;
+  border: var(--card-border) !important;
+}
+
+.contentArea {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .body {
+    height: auto;
+    overflow: visible;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .leftGroup {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contentArea {
+    min-height: auto;
+  }
+}

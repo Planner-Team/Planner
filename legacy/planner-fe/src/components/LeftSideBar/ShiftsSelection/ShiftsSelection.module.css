@@ -1,0 +1,41 @@
+.menuStyle {
+  background-color: white;
+  direction: rtl;
+  min-height: 3vh;
+  box-shadow: var(--card-shadow);
+  border: var(--card-border) ;
+  border-radius: var(--card-radius);
+  width: clamp(244px, 13.5vw, 281px);
+  font-size: 14px;
+}
+
+.menuStyle :global(.ant-select-selection-overflow) {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.menuStyle :global(.ant-select-selection-overflow-item) {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.menuStyle :global(.ant-select-selection-overflow-item .ant-select-selection-item) {
+  min-width: 0;
+  margin-inline-end: 4px;
+  padding-inline-start: 5px;
+  padding-inline-end: 2px;
+}
+
+.menuStyle :global(.ant-select-selection-item-content) {
+  min-width: 0;
+  margin-inline-end: 2px;
+}
+
+.menuStyle :global(.ant-select-selection-item-remove) {
+  flex: none;
+}
+.dropdownContainer {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10vh;
+}

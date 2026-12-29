@@ -1,0 +1,56 @@
+.timepicker-container {
+  position: relative;
+  width: 3vw;
+}
+
+.timepicker-input {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  width: 2.5vw;
+  padding: 5px 6px;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  border-bottom: 2px solid transparent;
+  outline: none;
+  transition: border-color 0.2s ease;
+  background-color: #dde3ea;
+}
+
+.timepicker-input:focus {
+  border-bottom: 2px solid #1a73e8;
+  background-color: #cdd3da;
+}
+
+.timepicker-dropdown {
+  position: fixed;
+  z-index: 50000;
+  background: white;
+  border: 1px solid #ddd;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 12px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  width: 180px;
+  margin-top: 4px;
+  border-radius: 4px;
+  padding-inline-start: 4px;
+}
+
+.timepicker-option {
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s;
+}
+
+.timepicker-option:hover {
+  background-color: #f1f3f4;
+}
+
+.timepicker-option.selected {
+  background-color: #e8f0fe;
+  font-weight: 500;
+}

@@ -1,0 +1,37 @@
+.selectContainer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--card-shadow);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  background: transparent;
+  height: 3vh;
+  margin-left: 1vw;
+  padding: 0 8px;
+  width: clamp(244px, 13.5vw, 281px);
+  transition: border-color 0.2s ease;
+}
+.selectContainer:hover,
+.selectContainer:focus-within {
+  border-color: var(--selected);
+}
+
+.singleTeam,
+.singleTeam:hover,
+.singleTeam:focus-within {
+  border: var(--card-border);
+  cursor: default;
+}
+
+.singleTeam :global(.ant-select-disabled),
+.singleTeam :global(.ant-select-disabled .ant-select-selector) {
+  cursor: default !important;
+}
+
+/* Keep the single team looking like the normal selector (only no arrow). */
+.singleTeam :global(.ant-select-disabled .ant-select-selector),
+.singleTeam :global(.ant-select-disabled .ant-select-selection-item) {
+  color: inherit !important;
+  background: transparent !important;
+}

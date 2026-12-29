@@ -1,0 +1,58 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.75rem 1rem;      /* softer spacing */
+  background: white;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-right: 0.5rem;        /* RTL-friendly */
+  line-height: 1.2;
+}
+
+.name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #202124;
+}
+
+.username {
+  font-size: 1rem;
+  color: black;
+}
+
+.deleteIcon {
+  font-size: 1.1rem;
+  color: #5f6368;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.deleteIcon:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #d93025;
+}
+
+.lineBreaker {
+  border-bottom: 1px solid #e8eaed;
+  width: 100%;
+  margin: 0; 
+}

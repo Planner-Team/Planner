@@ -1,0 +1,28 @@
+.card {
+  min-width: 200px;
+  max-width: 280px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  margin-top: 10px;
+  background: white;
+}
+
+.firstline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 350;
+  font-family: 'NotoSansHebrew-Variable', sans-serif;
+  flex-wrap: nowrap;
+}
+
+.firstline div:first-child {
+  white-space: nowrap;
+  font-size: 0.85rem;
+}

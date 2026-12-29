@@ -1,0 +1,233 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1vw;
+  padding-top: 2.5vh;
+}
+
+/* Users view only: bound the page so the shibutz table can own vertical
+   scrolling itself. Height chosen so the table's visible border lands on the
+   same bottom line (97.6vh) as the shift board's columns: container = 100vh
+   minus ~8px, leaving the frame's 1.6vh bottom padding to close the gap.
+   Without a definite height here, height:100% collapses down the chain
+   and the whole page scrolls instead of the table. */
+.containerUsers {
+  height: calc(100vh - 8px);
+  box-sizing: border-box;
+}
+
+.topBar {
+  display: flex;
+  height: 3.5vh;
+  align-items: center;
+  text-align: center;
+  font-size: 0.9rem;
+  justify-content: space-between;
+  position: relative;
+}
+
+
+.viewToggleContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding-right: 1vw;
+}
+
+.typeButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  margin-left: 1vw;
+}
+
+.sliderCenter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: 12px;
+}
+
+.viewLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.viewButton {
+  background-color: white;
+  border: 1px solid #d9d9d9;
+  color: #333;
+  border-radius: 6px;
+  padding: 4px 16px;
+  height: auto;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.viewButton:hover
+ {
+  background-color: white;
+  border-color: var(--selected) !important;
+  color: var(--selected) !important;
+  box-shadow: none;
+}
+
+.viewButtonActive {
+  background-color: var(--selected);
+  border-color: var(--selected);
+  color: white;
+}
+
+.viewButtonActive:hover,
+.viewButtonActive:focus,
+.viewButtonActive:active {
+  background-color: var(--selected);
+  border-color: var(--selected);
+  color: white;
+}
+
+.typeButton {
+  background-color: white;
+  border: 1px solid #d9d9d9;
+  color: #333;
+  border-radius: 6px;
+  height: 3vh;
+  width: 5.5vw;
+  white-space: nowrap;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.typeButton:hover {
+  background-color: white;
+  border-color: var(--selected) !important;
+  color: var(--selected) !important;
+}
+
+.typeButtonActive {
+  background-color: var(--selected);
+  border-color: var(--selected);
+  color: white;
+}
+
+.typeButtonActive:hover,
+.typeButtonActive:focus,
+.typeButtonActive:active {
+  background-color: var(--selected);
+  border-color: var(--selected);
+  color: white;
+}
+
+.typeButtonActive img,
+.typeButtonActive :global(.anticon) {
+  filter: brightness(0) invert(1);
+}
+
+:global(.dark) .typeButton img,
+:global(.dark) .typeButton :global(.anticon) {
+  filter: brightness(0) invert(1);
+}
+
+.boardContainer {
+  flex: 1;
+  display: flex;
+  min-height: 400px;
+  overflow-x: auto;
+}
+
+.boardContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.slider :global(.ant-slider-track),
+.slider :global(.ant-slider-handle) {
+  border-color: var(--selected) !important;
+  background-color: var(--selected) !important;
+}
+
+.slider {
+  flex: 1;
+  min-width: 300px;
+  --slider-blue: var(--selected);
+}
+
+.slider :global(.ant-slider-track-container) {
+  padding: 8px 0;
+}
+
+.slider :global(.ant-slider-rail) {
+  background-color: #ffffff;
+  border: 2px solid #d9d9d9;
+  height: 18px;
+  border-radius: 2px;
+}
+
+.slider :global(.ant-slider-track) {
+  background-color: #ffffff;
+  border-radius: 2px;
+  height: 18px;
+}
+
+.slider :global(.ant-slider-handle) {
+  width: 36px;
+  height: 18px;
+  margin-top: 2.5px;
+  background-color: var(--slider-blue);
+  border: 3px solid var(--sliderBorder);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.slider :global(.ant-slider-handle::after) {
+  display: none;
+}
+
+.slider :global(.ant-slider-handle:hover),
+.slider :global(.ant-slider-handle:focus),
+.slider :global(.ant-slider-handle:active) {
+  background-color: var(--slider-blue);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.slider :global(.ant-slider-handle:focus-visible) {
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.slider :global(.ant-slider:hover .ant-slider-rail),
+.slider :global(.ant-slider-rail:hover),
+.slider :global(.ant-slider:hover .ant-slider-track),
+.slider :global(.ant-slider-track:hover) {
+  background-color: #ffffff;
+  border-color: #d9d9d9;
+}
+
+.slider :global(.ant-slider-mark-text) {
+  display: none;
+}
+
+.slider :global(.ant-slider-dot) {
+  display: none;
+}
+
+.slider :global(.ant-tooltip-inner) {
+  background-color: #333;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.slider :global(.ant-tooltip-arrow::before) {
+  background-color: #333;
+}

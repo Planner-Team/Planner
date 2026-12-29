@@ -1,0 +1,229 @@
+.part {
+  flex: 35;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.partTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.4vh;
+}
+
+.cardsRow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: var(--stats-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 10px;   
+  direction: rtl;
+  align-items: stretch;
+}
+
+.cardsRow::-webkit-scrollbar {
+  height: 10px;
+}
+
+.cardsRow::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 8px;
+}
+
+.cardsRow::-webkit-scrollbar-thumb {
+  background: var(--selected);
+  border-radius: 8px;
+}
+
+.cardsRow::-webkit-scrollbar-thumb:hover {
+  background: var(--selected);
+  opacity: 0.8;
+}
+
+.userCard {
+  flex-shrink: 0;
+  width: var(--stats-card-width);
+  min-width: 160px;
+  height: 100%;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  padding: 0.8vh 0.8vw;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.userHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.6vw;
+  margin-bottom: 0.8vh;
+  min-width: 0;
+}
+
+.avatar {
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 4px !important;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+  overflow: hidden;
+}
+
+.avatar img,
+.avatar > * {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 4px !important;
+  object-fit: cover !important;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userBalance {
+  font-size: 0.9rem;
+  color: var(--selected);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shiftListHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4vh 0.6vw;
+  background: #fff;            
+  color: #000;                
+  border-bottom: 1px solid #e5e7eb;  
+  border-radius: 6px 6px 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.2vh;
+}
+
+.shiftList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4vh;
+}
+
+.shiftRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5vh 0.4vw;
+  background: #f7fbfb;
+  border-radius: 6px;
+}
+
+.shiftName {
+  font-size: 0.85rem;
+  border-right: 3px solid transparent;
+  padding-right: 0.4vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.points {
+  font-weight: 700;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.pointsZero {
+  font-weight: 400;
+  color: #bbb;
+  font-size: 0.9rem;
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 0.95rem;
+  border: 1px dashed #ddd;
+  border-radius: 10px;
+}
+.sum{
+    display: flex;
+    flex-direction: row;
+}
+
+.shiftList::-webkit-scrollbar {
+  width: 5px;
+}
+
+.shiftList::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 8px;
+}
+
+.shiftList::-webkit-scrollbar-thumb {
+  background: var(--selected);
+  border-radius: 8px;
+}
+
+.shiftList::-webkit-scrollbar-thumb:hover {
+  background: var(--selected);
+  opacity: 0.8;
+}
+.headerWithButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4vh;
+}
+
+.partTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #808080 !important;
+  color: #666 !important;
+  padding: 4px 8px !important;
+  border-radius: 8px !important;
+  cursor: pointer;
+  font-size: 0.8rem !important;
+  transition: all 0.2s;
+  height: auto !important;
+  min-width: 60px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sortButton:hover {
+  background: var(--selected) !important;
+  color: white !important;
+  border-color: var(--selected) !important;
+}

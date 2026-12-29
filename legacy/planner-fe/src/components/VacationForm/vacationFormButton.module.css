@@ -1,0 +1,27 @@
+.vacation-form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.modal-button {
+  box-shadow: var(--card-shadow);
+  border-radius: var(--card-radius);
+  background: transparent;
+  height: 3.2vh;   
+  width: clamp(244px, 13.5vw, 281px);
+  background-color: var(--selected) !important;
+  color: white;
+  font-size:1.2rem;
+}
+.modal-button:hover,
+.modal-button:focus,
+.modal-button:active {
+  background-color: var(--selected) !important;
+  color: white !important;
+  border-color: var(--selected) !important;
+}
+.icon{
+margin-right: 0.5rem;
+font-size: 1.2rem;
+margin-bottom: 0.2rem
+}

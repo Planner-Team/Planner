@@ -1,0 +1,379 @@
+.table-container {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  /* Single source of truth for the table geometry. Use container-relative
+     units (not vw) so the whole table shrinks proportionally when the side
+     bar changes the content width, instead of clipping one day column. */
+  --user-col: 8cqw;
+  --day-col: 13cqw;
+  --grid-line: #d8dee4;
+  --header-bg: #f7f9fb;
+  --header-text: #334155;
+  --row-hover-bg: #f6f8fa;
+  border: var(--card-border);
+  border-radius: var(--card-radius, 5px);
+}
+
+
+.shibutz-frame {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.6vh 0.3vw;
+  container-type: inline-size;
+}
+
+
+.table-wrapper {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.table-container::-webkit-scrollbar {
+
+  height: 0;
+  width: 0;
+}
+
+.cell-container,
+.not_active_cell_container {
+  transition: background-color 0.15s ease;
+}
+
+.row-container {
+  display: flex;
+  align-items: center;
+}
+
+/* Sticky header: float above the body with a soft shadow so content
+   scrolls visibly *under* it instead of colliding with it */
+.sticky-header {
+  background-color: var(--header-bg);
+  box-shadow: 0 2px 10px rgba(43, 47, 62, 0.08);
+  /* Keep the header row pinned while the body scrolls beneath it */
+  position: sticky;
+  top: 0;
+  /* Must outrank .user-cell / .cell-team (z-index 3): those are horizontally
+     pinned and scroll vertically under the header, so they'd paint over it */
+  z-index: 4;
+  /* Square off the header's top corners so they meet the teal frame cleanly */
+  border-top-left-radius: calc(var(--card-radius, 5px) - 1px);
+  border-top-right-radius: calc(var(--card-radius, 5px) - 1px);
+  border-bottom: var(--card-border);
+}
+
+.cell-container,
+.not_active_cell_container {
+  display: flex;
+  width: var(--day-col);
+  height: 11vh;
+  text-align: center;
+  align-items: center;
+  background-color: white;
+  overflow: auto;
+  flex-direction: column;
+  border-bottom: 1px solid var(--grid-line);
+  border-left: 1px solid var(--grid-line);
+}
+
+.not_active_text {
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2vh;
+}
+
+.user-cell {
+  overflow: hidden;
+  width: var(--user-col);
+  min-width: var(--user-col);
+  border-bottom: 1px solid var(--grid-line);
+  height: 11vh;
+  background-color: #e2ecec;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.3em;
+  justify-content: center;
+  align-items: center;
+  border-left: 1px solid var(--grid-line);
+  /* In RTL, the user column hugs the right edge — pin it so it stays
+     visible while the day columns scroll horizontally underneath */
+  position: sticky;
+  right: 0;
+  z-index: 3;
+}
+
+.days {
+  text-align: center;
+  width: var(--day-col);
+  height: 12vh;
+  direction: rtl;
+  color: var(--header-text);
+  background-color: var(--header-bg);
+  overflow: hidden;
+  border-left: 1px solid var(--grid-line);
+}
+
+/* The shared CustomDateHeader fills the header cell, exactly as TeamPlan renders it */
+.days > div,
+.daysOfShibutz > div {
+  width: 100%;
+  height: 100%;
+}
+
+.daysOfShibutz {
+  text-align: center;
+  width: var(--day-col);
+  height: 12vh;
+  direction: rtl;
+  color: var(--header-text);
+  background-color: var(--header-bg);
+  overflow: hidden;
+  border-left: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.cell-team {
+  font-weight: bold;
+  font-size: 1.3rem;
+  text-align: center;
+  overflow: auto;
+  scrollbar-width: none;
+  width: var(--user-col);
+  min-width: var(--user-col);
+  height: 12vh;
+  color: var(--header-text);
+  background-color: var(--header-bg);
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  border-left: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+  position: sticky;
+  right: 0;
+  z-index: 3;
+}
+
+.cell-team-shibutz {
+  font-weight: bold;
+  font-size: 1.3rem;
+  text-align: center;
+  overflow: auto;
+  scrollbar-width: none;
+  width: var(--user-col);
+  min-width: var(--user-col);
+  height: 12vh;
+  color: var(--header-text);
+  background-color: var(--header-bg);
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  border-left: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+  position: sticky;
+  right: 0;
+  z-index: 3;
+}
+
+.cell-team::-webkit-scrollbar,
+.cell-container::-webkit-scrollbar {
+  display: none;
+}
+
+.slotBox {
+  text-align: center;
+  width: 100%;
+  max-width: 9vw;
+  display: flex;
+
+  border-radius: var(--card-radius);
+  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 0.3vw;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.slotBox:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.shiftNameClass {
+  font-weight: bold;
+  font-size: smaller;
+  padding-right: 0.2vw;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timeClass {
+  margin: 0;
+  padding-left: 0.5vw;
+  font-size: 0.65rem;
+  font-weight: bold;
+}
+
+.shiftAndIconDiv {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: space-around;
+  padding: 3px 4px 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.homeTime {
+  padding-top: 5px;
+  width: 9vw;
+  margin-left: 10px;
+}
+
+.cell-container:hover {
+  background-color: var(--row-hover-bg);
+}
+
+.calculateDiv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.1;
+  margin: 0;
+  font-size: small;
+  color: gray;
+}
+
+.autoComplete-placeholder {
+  width: 150px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 8px 0 26px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a2ad' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 7px center;
+  background-size: 13px 13px;
+  cursor: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.autoComplete-placeholder:hover {
+  border-color: var(--selected, #26bfbf);
+}
+
+.autoComplete-placeholder:focus {
+  outline: none;
+  border-color: var(--selected, #26bfbf);
+  box-shadow: 0 0 0 2px rgba(38, 191, 191, 0.15);
+}
+
+.wrapper-autoComplete-shibutz {
+  width: 100%;
+  height: 2.5vh;
+  margin-top: 0.5vh;
+  position: sticky;
+  top: 0.00001vh;
+  background-color: white;
+  padding: 5px 0 30px 0;
+}
+
+.autoComplete-shibutz {
+  width: 90% !important;
+  height: 1vh !important;
+}
+
+.autoComplete-shibutz-popup > * > * > * > * > * {
+  display: flex !important;
+  gap: 5px !important;
+}
+
+.autoComplete-shibutz-popup:global(.ant-select-dropdown)
+  :global(
+    .ant-select-item-option-active:not(.ant-select-item-option-disabled)
+  ) {
+  background-color: rgba(38, 191, 191, 0.12);
+}
+
+.autoComplete-shibutz-popup > * > * > * > * > * > * {
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 2vh !important;
+  border-radius: 20px !important;
+}
+
+.autoComplete-shibutz-popup > * > * > * > * > * > *:has(.disableOption) {
+  cursor: not-allowed !important;
+}
+
+.disableOption,
+.enableOption {
+  border-radius: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+
+  justify-content: center !important;
+}
+
+.disableOption {
+  background-color: #f1f3f5;
+  color: #98a2ad;
+  text-decoration: line-through;
+}
+
+.not_active_cell_container {
+  background-color: #fafbfc;
+}
+
+.focused {
+  border: 3px solid var(--selected, #26bfbf) !important;
+  outline: none !important;
+}
+
+/*
+ * Let day cells share whatever spare width the row has. Safe to apply
+ * unconditionally: the shibutz table and >7-day home rows are sized
+ * inline (see NewDisplayUsers.tsx) to exactly --user-col + n*--day-col,
+ * which equals the sum of the cells' flex bases, so there is zero free
+ * space to distribute and they render pixel-identically. The only rows
+ * with spare space are the home rows rendered at width:100% (≤7 days) —
+ * there the cells grow to fill the content area (e.g. when the left
+ * sider is collapsed). flex-shrink 0 keeps --day-col as a hard floor so
+ * narrow containers still scroll horizontally instead of squeezing
+ * cells.
+ */
+.cell-container,
+.not_active_cell_container,
+.days,
+.daysOfShibutz {
+  flex-grow: 1;
+  flex-shrink: 0;
+}
+
+/* Stack of shift slots inside a day cell. Dedicated class (it used to reuse
+   .cell-container) so the day-cell sizing rules above apply ONLY to the cell
+   itself — this wrapper tracks the cell with 100%×100% and grows with it in
+   both sider states instead of keeping a fixed --day-col width inside a
+   wider cell. align-items center replicates what it previously inherited
+   from the cell class, so slot boxes stay centered as cells widen. */
+.slots-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  overflow: auto;
+  align-items: center;
+}
