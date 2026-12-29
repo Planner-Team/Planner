@@ -9,7 +9,7 @@ export function blockersFor(task, who, tasks, team) {
   const activeCount = tasks.filter((t) => t.owner === who && t.status === "active").length;
   return [
     member.onboarding && "בחפיפה",
-    task.status === "draft" && "טרם אושרה על ידי ראש הצוות",
+    task.status === "draft" && "טרם אושרה על ידי שלום או חיים",
     !["draft", "ready"].includes(task.status) && `סטטוס ${task.status}`,
     task.owner !== null && task.owner !== who && `מוקצית ל-${team.members[task.owner].name}`,
     task.reviewer === who && "הסוקר לא יכול לבצע",

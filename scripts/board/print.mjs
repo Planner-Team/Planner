@@ -14,7 +14,7 @@ export function formatPlan(member, plan) {
     ...section("שלך, בסקירה אצל אחר:", plan.inReview),
     ...section("אפשר להתחיל:", plan.next),
     ...section("שלך, עדיין מחכה:", plan.waiting, waiting),
-    ...(idle ? ["אין משימה פנויה. צריך לפנות לראש הצוות."] : []),
+    ...(idle ? ["אין משימה פנויה. צריך לפנות לשלום או לחיים."] : []),
   ].join("\n");
 }
 
