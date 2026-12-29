@@ -1,5 +1,6 @@
 #!/bin/sh
 # dev and main change only through a merged PR. The board takes task files only, and never a rewrite.
+# Keep LF line endings (see .gitattributes in this folder): some shells cannot run it with CRLF.
 zero=0000000000000000000000000000000000000000
 while read -r _ local remote remote_sha; do
   case "$remote" in
